@@ -1,0 +1,1094 @@
+{
+  "experiment": "exp68-concurrent-duplicate-ablation",
+  "parameters": {
+    "rounds": 20,
+    "concurrency": 25,
+    "seed": 20261223,
+    "fake_agent_delay_ms": 5.0,
+    "payload": {
+      "experiment": "exp68-concurrent-duplicate",
+      "payload": "same-payload"
+    },
+    "payload_digest": "8af9e079f89b61598d0aa8006fcb0bb3c02a292ca89c4d5070397d2c797eb841",
+    "terminal_wait_timeout_seconds": 30.0,
+    "terminal_poll_interval_seconds": 0.001,
+    "percentile_method": "nearest-rank (ceil(p/100*n))",
+    "fresh_sqlite_per_group": true
+  },
+  "groups": {
+    "experiment": {
+      "idempotency_enabled": true,
+      "mode": "experiment_same_key_via_submit",
+      "note": "实验组：每轮 25 个提交共用同一个 idempotency_key，走现有 submit()。",
+      "total_submissions": 500,
+      "unique_idempotency_keys": 20,
+      "same_key_duplicate_submissions": 480,
+      "reused_run_id_submissions": 480,
+      "duplicate_same_payload_submissions": 480,
+      "unique_runs": 20,
+      "side_effects": 20,
+      "duplicate_side_effects": 0,
+      "succeeded": 20,
+      "failed": 0,
+      "statuses": {
+        "succeeded": 20
+      },
+      "submission_succeeded": 500,
+      "submission_failed": 0,
+      "submission_statuses": {
+        "succeeded": 500
+      },
+      "result_consistency": {
+        "same_round_run_id_consistent_rounds": 20,
+        "all_rounds_run_id_consistent": true,
+        "same_round_content_consistent_rounds": 20,
+        "all_rounds_content_consistent": true,
+        "distinct_contents": 1,
+        "sample_content": "exp68:8af9e079f89b6159"
+      },
+      "latency_p50_ms": 18.723,
+      "latency_p95_ms": 25.673,
+      "latency_sample_count": 500,
+      "total_elapsed_ms": 1196.958,
+      "rounds": [
+        {
+          "round": 1,
+          "submissions": 25,
+          "unique_idempotency_keys": 1,
+          "same_key_duplicate_submissions": 24,
+          "reused_run_id_submissions": 24,
+          "unique_runs": 1,
+          "side_effects": 1,
+          "duplicate_side_effects": 0,
+          "statuses": {
+            "succeeded": 1
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "returned_run_ids_consistent": true,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 26.015,
+          "latency_p95_ms": 29.403,
+          "elapsed_ms": 64.843,
+          "errors": []
+        },
+        {
+          "round": 2,
+          "submissions": 25,
+          "unique_idempotency_keys": 1,
+          "same_key_duplicate_submissions": 24,
+          "reused_run_id_submissions": 24,
+          "unique_runs": 1,
+          "side_effects": 1,
+          "duplicate_side_effects": 0,
+          "statuses": {
+            "succeeded": 1
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "returned_run_ids_consistent": true,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 23.133,
+          "latency_p95_ms": 26.862,
+          "elapsed_ms": 65.463,
+          "errors": []
+        },
+        {
+          "round": 3,
+          "submissions": 25,
+          "unique_idempotency_keys": 1,
+          "same_key_duplicate_submissions": 24,
+          "reused_run_id_submissions": 24,
+          "unique_runs": 1,
+          "side_effects": 1,
+          "duplicate_side_effects": 0,
+          "statuses": {
+            "succeeded": 1
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "returned_run_ids_consistent": true,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 15.119,
+          "latency_p95_ms": 19.249,
+          "elapsed_ms": 49.97,
+          "errors": []
+        },
+        {
+          "round": 4,
+          "submissions": 25,
+          "unique_idempotency_keys": 1,
+          "same_key_duplicate_submissions": 24,
+          "reused_run_id_submissions": 24,
+          "unique_runs": 1,
+          "side_effects": 1,
+          "duplicate_side_effects": 0,
+          "statuses": {
+            "succeeded": 1
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "returned_run_ids_consistent": true,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 17.05,
+          "latency_p95_ms": 21.315,
+          "elapsed_ms": 56.327,
+          "errors": []
+        },
+        {
+          "round": 5,
+          "submissions": 25,
+          "unique_idempotency_keys": 1,
+          "same_key_duplicate_submissions": 24,
+          "reused_run_id_submissions": 24,
+          "unique_runs": 1,
+          "side_effects": 1,
+          "duplicate_side_effects": 0,
+          "statuses": {
+            "succeeded": 1
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "returned_run_ids_consistent": true,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 18.182,
+          "latency_p95_ms": 23.169,
+          "elapsed_ms": 61.758,
+          "errors": []
+        },
+        {
+          "round": 6,
+          "submissions": 25,
+          "unique_idempotency_keys": 1,
+          "same_key_duplicate_submissions": 24,
+          "reused_run_id_submissions": 24,
+          "unique_runs": 1,
+          "side_effects": 1,
+          "duplicate_side_effects": 0,
+          "statuses": {
+            "succeeded": 1
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "returned_run_ids_consistent": true,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 17.572,
+          "latency_p95_ms": 22.112,
+          "elapsed_ms": 55.63,
+          "errors": []
+        },
+        {
+          "round": 7,
+          "submissions": 25,
+          "unique_idempotency_keys": 1,
+          "same_key_duplicate_submissions": 24,
+          "reused_run_id_submissions": 24,
+          "unique_runs": 1,
+          "side_effects": 1,
+          "duplicate_side_effects": 0,
+          "statuses": {
+            "succeeded": 1
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "returned_run_ids_consistent": true,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 20.673,
+          "latency_p95_ms": 24.9,
+          "elapsed_ms": 63.795,
+          "errors": []
+        },
+        {
+          "round": 8,
+          "submissions": 25,
+          "unique_idempotency_keys": 1,
+          "same_key_duplicate_submissions": 24,
+          "reused_run_id_submissions": 24,
+          "unique_runs": 1,
+          "side_effects": 1,
+          "duplicate_side_effects": 0,
+          "statuses": {
+            "succeeded": 1
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "returned_run_ids_consistent": true,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 18.817,
+          "latency_p95_ms": 21.922,
+          "elapsed_ms": 58.931,
+          "errors": []
+        },
+        {
+          "round": 9,
+          "submissions": 25,
+          "unique_idempotency_keys": 1,
+          "same_key_duplicate_submissions": 24,
+          "reused_run_id_submissions": 24,
+          "unique_runs": 1,
+          "side_effects": 1,
+          "duplicate_side_effects": 0,
+          "statuses": {
+            "succeeded": 1
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "returned_run_ids_consistent": true,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 16.193,
+          "latency_p95_ms": 19.168,
+          "elapsed_ms": 54.143,
+          "errors": []
+        },
+        {
+          "round": 10,
+          "submissions": 25,
+          "unique_idempotency_keys": 1,
+          "same_key_duplicate_submissions": 24,
+          "reused_run_id_submissions": 24,
+          "unique_runs": 1,
+          "side_effects": 1,
+          "duplicate_side_effects": 0,
+          "statuses": {
+            "succeeded": 1
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "returned_run_ids_consistent": true,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 15.234,
+          "latency_p95_ms": 18.546,
+          "elapsed_ms": 54.508,
+          "errors": []
+        },
+        {
+          "round": 11,
+          "submissions": 25,
+          "unique_idempotency_keys": 1,
+          "same_key_duplicate_submissions": 24,
+          "reused_run_id_submissions": 24,
+          "unique_runs": 1,
+          "side_effects": 1,
+          "duplicate_side_effects": 0,
+          "statuses": {
+            "succeeded": 1
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "returned_run_ids_consistent": true,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 16.036,
+          "latency_p95_ms": 19.709,
+          "elapsed_ms": 57.082,
+          "errors": []
+        },
+        {
+          "round": 12,
+          "submissions": 25,
+          "unique_idempotency_keys": 1,
+          "same_key_duplicate_submissions": 24,
+          "reused_run_id_submissions": 24,
+          "unique_runs": 1,
+          "side_effects": 1,
+          "duplicate_side_effects": 0,
+          "statuses": {
+            "succeeded": 1
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "returned_run_ids_consistent": true,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 19.055,
+          "latency_p95_ms": 22.097,
+          "elapsed_ms": 59.485,
+          "errors": []
+        },
+        {
+          "round": 13,
+          "submissions": 25,
+          "unique_idempotency_keys": 1,
+          "same_key_duplicate_submissions": 24,
+          "reused_run_id_submissions": 24,
+          "unique_runs": 1,
+          "side_effects": 1,
+          "duplicate_side_effects": 0,
+          "statuses": {
+            "succeeded": 1
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "returned_run_ids_consistent": true,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 21.928,
+          "latency_p95_ms": 26.788,
+          "elapsed_ms": 63.422,
+          "errors": []
+        },
+        {
+          "round": 14,
+          "submissions": 25,
+          "unique_idempotency_keys": 1,
+          "same_key_duplicate_submissions": 24,
+          "reused_run_id_submissions": 24,
+          "unique_runs": 1,
+          "side_effects": 1,
+          "duplicate_side_effects": 0,
+          "statuses": {
+            "succeeded": 1
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "returned_run_ids_consistent": true,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 16.757,
+          "latency_p95_ms": 20.389,
+          "elapsed_ms": 55.55,
+          "errors": []
+        },
+        {
+          "round": 15,
+          "submissions": 25,
+          "unique_idempotency_keys": 1,
+          "same_key_duplicate_submissions": 24,
+          "reused_run_id_submissions": 24,
+          "unique_runs": 1,
+          "side_effects": 1,
+          "duplicate_side_effects": 0,
+          "statuses": {
+            "succeeded": 1
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "returned_run_ids_consistent": true,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 16.505,
+          "latency_p95_ms": 20.031,
+          "elapsed_ms": 57.867,
+          "errors": []
+        },
+        {
+          "round": 16,
+          "submissions": 25,
+          "unique_idempotency_keys": 1,
+          "same_key_duplicate_submissions": 24,
+          "reused_run_id_submissions": 24,
+          "unique_runs": 1,
+          "side_effects": 1,
+          "duplicate_side_effects": 0,
+          "statuses": {
+            "succeeded": 1
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "returned_run_ids_consistent": true,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 17.671,
+          "latency_p95_ms": 20.764,
+          "elapsed_ms": 63.452,
+          "errors": []
+        },
+        {
+          "round": 17,
+          "submissions": 25,
+          "unique_idempotency_keys": 1,
+          "same_key_duplicate_submissions": 24,
+          "reused_run_id_submissions": 24,
+          "unique_runs": 1,
+          "side_effects": 1,
+          "duplicate_side_effects": 0,
+          "statuses": {
+            "succeeded": 1
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "returned_run_ids_consistent": true,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 17.64,
+          "latency_p95_ms": 20.984,
+          "elapsed_ms": 61.943,
+          "errors": []
+        },
+        {
+          "round": 18,
+          "submissions": 25,
+          "unique_idempotency_keys": 1,
+          "same_key_duplicate_submissions": 24,
+          "reused_run_id_submissions": 24,
+          "unique_runs": 1,
+          "side_effects": 1,
+          "duplicate_side_effects": 0,
+          "statuses": {
+            "succeeded": 1
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "returned_run_ids_consistent": true,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 19.272,
+          "latency_p95_ms": 22.304,
+          "elapsed_ms": 61.766,
+          "errors": []
+        },
+        {
+          "round": 19,
+          "submissions": 25,
+          "unique_idempotency_keys": 1,
+          "same_key_duplicate_submissions": 24,
+          "reused_run_id_submissions": 24,
+          "unique_runs": 1,
+          "side_effects": 1,
+          "duplicate_side_effects": 0,
+          "statuses": {
+            "succeeded": 1
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "returned_run_ids_consistent": true,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 20.509,
+          "latency_p95_ms": 24.302,
+          "elapsed_ms": 63.772,
+          "errors": []
+        },
+        {
+          "round": 20,
+          "submissions": 25,
+          "unique_idempotency_keys": 1,
+          "same_key_duplicate_submissions": 24,
+          "reused_run_id_submissions": 24,
+          "unique_runs": 1,
+          "side_effects": 1,
+          "duplicate_side_effects": 0,
+          "statuses": {
+            "succeeded": 1
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 1,
+          "failed": 0,
+          "returned_run_ids_consistent": true,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 19.042,
+          "latency_p95_ms": 21.787,
+          "elapsed_ms": 61.752,
+          "errors": []
+        }
+      ]
+    },
+    "baseline": {
+      "idempotency_enabled": false,
+      "mode": "baseline_ablation_unique_key_per_submission",
+      "note": "消融基线：仅脚本层为每次提交生成唯一 idempotency_key，其余条件与实验组一致；不是历史优化前数据。",
+      "total_submissions": 500,
+      "unique_idempotency_keys": 500,
+      "same_key_duplicate_submissions": 0,
+      "reused_run_id_submissions": 0,
+      "duplicate_same_payload_submissions": 480,
+      "unique_runs": 500,
+      "side_effects": 500,
+      "duplicate_side_effects": 480,
+      "succeeded": 500,
+      "failed": 0,
+      "statuses": {
+        "succeeded": 500
+      },
+      "submission_succeeded": 500,
+      "submission_failed": 0,
+      "submission_statuses": {
+        "succeeded": 500
+      },
+      "result_consistency": {
+        "same_round_run_id_consistent_rounds": 0,
+        "all_rounds_run_id_consistent": false,
+        "same_round_content_consistent_rounds": 20,
+        "all_rounds_content_consistent": true,
+        "distinct_contents": 1,
+        "sample_content": "exp68:8af9e079f89b6159"
+      },
+      "latency_p50_ms": 102.252,
+      "latency_p95_ms": 174.73,
+      "latency_sample_count": 500,
+      "total_elapsed_ms": 4204.517,
+      "rounds": [
+        {
+          "round": 1,
+          "submissions": 25,
+          "unique_idempotency_keys": 25,
+          "same_key_duplicate_submissions": 0,
+          "reused_run_id_submissions": 0,
+          "unique_runs": 25,
+          "side_effects": 25,
+          "duplicate_side_effects": 24,
+          "statuses": {
+            "succeeded": 25
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 25,
+          "failed": 0,
+          "returned_run_ids_consistent": false,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 115.782,
+          "latency_p95_ms": 177.908,
+          "elapsed_ms": 231.29,
+          "errors": []
+        },
+        {
+          "round": 2,
+          "submissions": 25,
+          "unique_idempotency_keys": 25,
+          "same_key_duplicate_submissions": 0,
+          "reused_run_id_submissions": 0,
+          "unique_runs": 25,
+          "side_effects": 25,
+          "duplicate_side_effects": 24,
+          "statuses": {
+            "succeeded": 25
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 25,
+          "failed": 0,
+          "returned_run_ids_consistent": false,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 105.723,
+          "latency_p95_ms": 172.312,
+          "elapsed_ms": 212.069,
+          "errors": []
+        },
+        {
+          "round": 3,
+          "submissions": 25,
+          "unique_idempotency_keys": 25,
+          "same_key_duplicate_submissions": 0,
+          "reused_run_id_submissions": 0,
+          "unique_runs": 25,
+          "side_effects": 25,
+          "duplicate_side_effects": 24,
+          "statuses": {
+            "succeeded": 25
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 25,
+          "failed": 0,
+          "returned_run_ids_consistent": false,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 74.469,
+          "latency_p95_ms": 139.778,
+          "elapsed_ms": 175.307,
+          "errors": []
+        },
+        {
+          "round": 4,
+          "submissions": 25,
+          "unique_idempotency_keys": 25,
+          "same_key_duplicate_submissions": 0,
+          "reused_run_id_submissions": 0,
+          "unique_runs": 25,
+          "side_effects": 25,
+          "duplicate_side_effects": 24,
+          "statuses": {
+            "succeeded": 25
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 25,
+          "failed": 0,
+          "returned_run_ids_consistent": false,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 108.679,
+          "latency_p95_ms": 183.094,
+          "elapsed_ms": 226.9,
+          "errors": []
+        },
+        {
+          "round": 5,
+          "submissions": 25,
+          "unique_idempotency_keys": 25,
+          "same_key_duplicate_submissions": 0,
+          "reused_run_id_submissions": 0,
+          "unique_runs": 25,
+          "side_effects": 25,
+          "duplicate_side_effects": 24,
+          "statuses": {
+            "succeeded": 25
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 25,
+          "failed": 0,
+          "returned_run_ids_consistent": false,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 106.909,
+          "latency_p95_ms": 176.113,
+          "elapsed_ms": 216.245,
+          "errors": []
+        },
+        {
+          "round": 6,
+          "submissions": 25,
+          "unique_idempotency_keys": 25,
+          "same_key_duplicate_submissions": 0,
+          "reused_run_id_submissions": 0,
+          "unique_runs": 25,
+          "side_effects": 25,
+          "duplicate_side_effects": 24,
+          "statuses": {
+            "succeeded": 25
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 25,
+          "failed": 0,
+          "returned_run_ids_consistent": false,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 96.043,
+          "latency_p95_ms": 172.123,
+          "elapsed_ms": 211.382,
+          "errors": []
+        },
+        {
+          "round": 7,
+          "submissions": 25,
+          "unique_idempotency_keys": 25,
+          "same_key_duplicate_submissions": 0,
+          "reused_run_id_submissions": 0,
+          "unique_runs": 25,
+          "side_effects": 25,
+          "duplicate_side_effects": 24,
+          "statuses": {
+            "succeeded": 25
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 25,
+          "failed": 0,
+          "returned_run_ids_consistent": false,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 115.011,
+          "latency_p95_ms": 183.037,
+          "elapsed_ms": 221.506,
+          "errors": []
+        },
+        {
+          "round": 8,
+          "submissions": 25,
+          "unique_idempotency_keys": 25,
+          "same_key_duplicate_submissions": 0,
+          "reused_run_id_submissions": 0,
+          "unique_runs": 25,
+          "side_effects": 25,
+          "duplicate_side_effects": 24,
+          "statuses": {
+            "succeeded": 25
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 25,
+          "failed": 0,
+          "returned_run_ids_consistent": false,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 117.854,
+          "latency_p95_ms": 179.943,
+          "elapsed_ms": 219.963,
+          "errors": []
+        },
+        {
+          "round": 9,
+          "submissions": 25,
+          "unique_idempotency_keys": 25,
+          "same_key_duplicate_submissions": 0,
+          "reused_run_id_submissions": 0,
+          "unique_runs": 25,
+          "side_effects": 25,
+          "duplicate_side_effects": 24,
+          "statuses": {
+            "succeeded": 25
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 25,
+          "failed": 0,
+          "returned_run_ids_consistent": false,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 98.628,
+          "latency_p95_ms": 157.74,
+          "elapsed_ms": 198.025,
+          "errors": []
+        },
+        {
+          "round": 10,
+          "submissions": 25,
+          "unique_idempotency_keys": 25,
+          "same_key_duplicate_submissions": 0,
+          "reused_run_id_submissions": 0,
+          "unique_runs": 25,
+          "side_effects": 25,
+          "duplicate_side_effects": 24,
+          "statuses": {
+            "succeeded": 25
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 25,
+          "failed": 0,
+          "returned_run_ids_consistent": false,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 87.832,
+          "latency_p95_ms": 155.927,
+          "elapsed_ms": 203.313,
+          "errors": []
+        },
+        {
+          "round": 11,
+          "submissions": 25,
+          "unique_idempotency_keys": 25,
+          "same_key_duplicate_submissions": 0,
+          "reused_run_id_submissions": 0,
+          "unique_runs": 25,
+          "side_effects": 25,
+          "duplicate_side_effects": 24,
+          "statuses": {
+            "succeeded": 25
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 25,
+          "failed": 0,
+          "returned_run_ids_consistent": false,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 88.482,
+          "latency_p95_ms": 146.381,
+          "elapsed_ms": 188.243,
+          "errors": []
+        },
+        {
+          "round": 12,
+          "submissions": 25,
+          "unique_idempotency_keys": 25,
+          "same_key_duplicate_submissions": 0,
+          "reused_run_id_submissions": 0,
+          "unique_runs": 25,
+          "side_effects": 25,
+          "duplicate_side_effects": 24,
+          "statuses": {
+            "succeeded": 25
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 25,
+          "failed": 0,
+          "returned_run_ids_consistent": false,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 108.469,
+          "latency_p95_ms": 164.438,
+          "elapsed_ms": 207.527,
+          "errors": []
+        },
+        {
+          "round": 13,
+          "submissions": 25,
+          "unique_idempotency_keys": 25,
+          "same_key_duplicate_submissions": 0,
+          "reused_run_id_submissions": 0,
+          "unique_runs": 25,
+          "side_effects": 25,
+          "duplicate_side_effects": 24,
+          "statuses": {
+            "succeeded": 25
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 25,
+          "failed": 0,
+          "returned_run_ids_consistent": false,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 114.354,
+          "latency_p95_ms": 182.122,
+          "elapsed_ms": 230.381,
+          "errors": []
+        },
+        {
+          "round": 14,
+          "submissions": 25,
+          "unique_idempotency_keys": 25,
+          "same_key_duplicate_submissions": 0,
+          "reused_run_id_submissions": 0,
+          "unique_runs": 25,
+          "side_effects": 25,
+          "duplicate_side_effects": 24,
+          "statuses": {
+            "succeeded": 25
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 25,
+          "failed": 0,
+          "returned_run_ids_consistent": false,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 104.416,
+          "latency_p95_ms": 177.675,
+          "elapsed_ms": 218.204,
+          "errors": []
+        },
+        {
+          "round": 15,
+          "submissions": 25,
+          "unique_idempotency_keys": 25,
+          "same_key_duplicate_submissions": 0,
+          "reused_run_id_submissions": 0,
+          "unique_runs": 25,
+          "side_effects": 25,
+          "duplicate_side_effects": 24,
+          "statuses": {
+            "succeeded": 25
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 25,
+          "failed": 0,
+          "returned_run_ids_consistent": false,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 112.345,
+          "latency_p95_ms": 174.058,
+          "elapsed_ms": 221.811,
+          "errors": []
+        },
+        {
+          "round": 16,
+          "submissions": 25,
+          "unique_idempotency_keys": 25,
+          "same_key_duplicate_submissions": 0,
+          "reused_run_id_submissions": 0,
+          "unique_runs": 25,
+          "side_effects": 25,
+          "duplicate_side_effects": 24,
+          "statuses": {
+            "succeeded": 25
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 25,
+          "failed": 0,
+          "returned_run_ids_consistent": false,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 108.451,
+          "latency_p95_ms": 169.353,
+          "elapsed_ms": 210.78,
+          "errors": []
+        },
+        {
+          "round": 17,
+          "submissions": 25,
+          "unique_idempotency_keys": 25,
+          "same_key_duplicate_submissions": 0,
+          "reused_run_id_submissions": 0,
+          "unique_runs": 25,
+          "side_effects": 25,
+          "duplicate_side_effects": 24,
+          "statuses": {
+            "succeeded": 25
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 25,
+          "failed": 0,
+          "returned_run_ids_consistent": false,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 87.362,
+          "latency_p95_ms": 150.207,
+          "elapsed_ms": 183.778,
+          "errors": []
+        },
+        {
+          "round": 18,
+          "submissions": 25,
+          "unique_idempotency_keys": 25,
+          "same_key_duplicate_submissions": 0,
+          "reused_run_id_submissions": 0,
+          "unique_runs": 25,
+          "side_effects": 25,
+          "duplicate_side_effects": 24,
+          "statuses": {
+            "succeeded": 25
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 25,
+          "failed": 0,
+          "returned_run_ids_consistent": false,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 103.162,
+          "latency_p95_ms": 176.947,
+          "elapsed_ms": 209.463,
+          "errors": []
+        },
+        {
+          "round": 19,
+          "submissions": 25,
+          "unique_idempotency_keys": 25,
+          "same_key_duplicate_submissions": 0,
+          "reused_run_id_submissions": 0,
+          "unique_runs": 25,
+          "side_effects": 25,
+          "duplicate_side_effects": 24,
+          "statuses": {
+            "succeeded": 25
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 25,
+          "failed": 0,
+          "returned_run_ids_consistent": false,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 119.343,
+          "latency_p95_ms": 161.985,
+          "elapsed_ms": 205.175,
+          "errors": []
+        },
+        {
+          "round": 20,
+          "submissions": 25,
+          "unique_idempotency_keys": 25,
+          "same_key_duplicate_submissions": 0,
+          "reused_run_id_submissions": 0,
+          "unique_runs": 25,
+          "side_effects": 25,
+          "duplicate_side_effects": 24,
+          "statuses": {
+            "succeeded": 25
+          },
+          "submission_statuses": {
+            "succeeded": 25
+          },
+          "succeeded": 25,
+          "failed": 0,
+          "returned_run_ids_consistent": false,
+          "content_consistent": true,
+          "distinct_contents": 1,
+          "latency_p50_ms": 101.218,
+          "latency_p95_ms": 161.454,
+          "elapsed_ms": 207.344,
+          "errors": []
+        }
+      ]
+    }
+  }
+}

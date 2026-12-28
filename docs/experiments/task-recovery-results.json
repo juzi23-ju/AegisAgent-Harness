@@ -1,0 +1,522 @@
+{
+  "experiment": "exp65-d3-task-recovery",
+  "mechanism_layer": {
+    "level": "DAG task-level persistence",
+    "recovery_semantics": "Completed steps persist as DAGTaskStatus.VERIFIED; on recovery the scheduler skips VERIFIED tasks and claims only READY tasks whose dependencies are VERIFIED. An attempt claimed by a terminated process is expired after its lease expires (SqliteTaskGraphStore.expire_attempts) and re-claimed as a new attempt.",
+    "scheduler": "LightDAG scheduler (aegis_agent/dag/scheduler.py)",
+    "scope_boundary": "Task-level DAG persistence only; not a general Agent checkpoint and no intra-task progress checkpointing.",
+    "store": "SqliteTaskGraphStore (SQLite, WAL)"
+  },
+  "parameters": {
+    "crash_exit_code": 42,
+    "crash_points": [
+      3,
+      5,
+      7
+    ],
+    "crash_simulation": "true subprocess termination: the crash child executes steps 1..k, then abruptly calls os._exit(42) at the entry of step k+1 before its side effect",
+    "groups": {
+      "A": "ablation baseline: ignore/clear persisted DAG progress, rerun all N steps",
+      "B": "existing mechanism: resume persisted DAG run, run only unfinished steps"
+    },
+    "lease_seconds": 0.4,
+    "n": 10,
+    "rounds_per_point": 5,
+    "side_effect_log": "isolated per-round text file with one step number per line, appended and fsync'ed by the worker before the fixed 20ms sleep",
+    "step_sleep_ms": 20,
+    "timing_definitions": {
+      "recovery_ms": "measured inside the recovery child process from before opening/clearing the persistent store until the scheduler run finishes (excludes Python interpreter start-up)",
+      "total_ms": "whole round wall time in the parent process: crash child launch, termination, recovery child launch and completion, and final validation"
+    }
+  },
+  "rounds": [
+    {
+      "completed_before_crash": 3,
+      "crash_after_k": 3,
+      "duplicate_side_effects": 3,
+      "final_status": "succeeded",
+      "group": "A",
+      "recovery_ms": 1516.708,
+      "repeated_steps": 3,
+      "result_correct": true,
+      "total_ms": 3110.816,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 3,
+      "crash_after_k": 3,
+      "duplicate_side_effects": 3,
+      "final_status": "succeeded",
+      "group": "A",
+      "recovery_ms": 847.12,
+      "repeated_steps": 3,
+      "result_correct": true,
+      "total_ms": 1673.356,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 3,
+      "crash_after_k": 3,
+      "duplicate_side_effects": 3,
+      "final_status": "succeeded",
+      "group": "A",
+      "recovery_ms": 710.262,
+      "repeated_steps": 3,
+      "result_correct": true,
+      "total_ms": 1698.284,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 3,
+      "crash_after_k": 3,
+      "duplicate_side_effects": 3,
+      "final_status": "succeeded",
+      "group": "A",
+      "recovery_ms": 1275.6,
+      "repeated_steps": 3,
+      "result_correct": true,
+      "total_ms": 2347.472,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 3,
+      "crash_after_k": 3,
+      "duplicate_side_effects": 3,
+      "final_status": "succeeded",
+      "group": "A",
+      "recovery_ms": 768.776,
+      "repeated_steps": 3,
+      "result_correct": true,
+      "total_ms": 1709.982,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 5,
+      "crash_after_k": 5,
+      "duplicate_side_effects": 5,
+      "final_status": "succeeded",
+      "group": "A",
+      "recovery_ms": 946.45,
+      "repeated_steps": 5,
+      "result_correct": true,
+      "total_ms": 2492.023,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 5,
+      "crash_after_k": 5,
+      "duplicate_side_effects": 5,
+      "final_status": "succeeded",
+      "group": "A",
+      "recovery_ms": 796.898,
+      "repeated_steps": 5,
+      "result_correct": true,
+      "total_ms": 1793.958,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 5,
+      "crash_after_k": 5,
+      "duplicate_side_effects": 5,
+      "final_status": "succeeded",
+      "group": "A",
+      "recovery_ms": 770.67,
+      "repeated_steps": 5,
+      "result_correct": true,
+      "total_ms": 1791.543,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 5,
+      "crash_after_k": 5,
+      "duplicate_side_effects": 5,
+      "final_status": "succeeded",
+      "group": "A",
+      "recovery_ms": 672.916,
+      "repeated_steps": 5,
+      "result_correct": true,
+      "total_ms": 1868.829,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 5,
+      "crash_after_k": 5,
+      "duplicate_side_effects": 5,
+      "final_status": "succeeded",
+      "group": "A",
+      "recovery_ms": 713.302,
+      "repeated_steps": 5,
+      "result_correct": true,
+      "total_ms": 1811.875,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 7,
+      "crash_after_k": 7,
+      "duplicate_side_effects": 7,
+      "final_status": "succeeded",
+      "group": "A",
+      "recovery_ms": 1309.858,
+      "repeated_steps": 7,
+      "result_correct": true,
+      "total_ms": 2626.976,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 7,
+      "crash_after_k": 7,
+      "duplicate_side_effects": 7,
+      "final_status": "succeeded",
+      "group": "A",
+      "recovery_ms": 1415.643,
+      "repeated_steps": 7,
+      "result_correct": true,
+      "total_ms": 3258.124,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 7,
+      "crash_after_k": 7,
+      "duplicate_side_effects": 7,
+      "final_status": "succeeded",
+      "group": "A",
+      "recovery_ms": 701.194,
+      "repeated_steps": 7,
+      "result_correct": true,
+      "total_ms": 1942.869,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 7,
+      "crash_after_k": 7,
+      "duplicate_side_effects": 7,
+      "final_status": "succeeded",
+      "group": "A",
+      "recovery_ms": 702.278,
+      "repeated_steps": 7,
+      "result_correct": true,
+      "total_ms": 2239.995,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 7,
+      "crash_after_k": 7,
+      "duplicate_side_effects": 7,
+      "final_status": "succeeded",
+      "group": "A",
+      "recovery_ms": 709.443,
+      "repeated_steps": 7,
+      "result_correct": true,
+      "total_ms": 1945.844,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 3,
+      "crash_after_k": 3,
+      "duplicate_side_effects": 0,
+      "final_status": "succeeded",
+      "group": "B",
+      "recovery_ms": 444.478,
+      "repeated_steps": 0,
+      "result_correct": true,
+      "total_ms": 1346.191,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 3,
+      "crash_after_k": 3,
+      "duplicate_side_effects": 0,
+      "final_status": "succeeded",
+      "group": "B",
+      "recovery_ms": 529.406,
+      "repeated_steps": 0,
+      "result_correct": true,
+      "total_ms": 1431.976,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 3,
+      "crash_after_k": 3,
+      "duplicate_side_effects": 0,
+      "final_status": "succeeded",
+      "group": "B",
+      "recovery_ms": 493.026,
+      "repeated_steps": 0,
+      "result_correct": true,
+      "total_ms": 1358.281,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 3,
+      "crash_after_k": 3,
+      "duplicate_side_effects": 0,
+      "final_status": "succeeded",
+      "group": "B",
+      "recovery_ms": 479.427,
+      "repeated_steps": 0,
+      "result_correct": true,
+      "total_ms": 1358.236,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 3,
+      "crash_after_k": 3,
+      "duplicate_side_effects": 0,
+      "final_status": "succeeded",
+      "group": "B",
+      "recovery_ms": 601.718,
+      "repeated_steps": 0,
+      "result_correct": true,
+      "total_ms": 1518.093,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 5,
+      "crash_after_k": 5,
+      "duplicate_side_effects": 0,
+      "final_status": "succeeded",
+      "group": "B",
+      "recovery_ms": 381.962,
+      "repeated_steps": 0,
+      "result_correct": true,
+      "total_ms": 1443.634,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 5,
+      "crash_after_k": 5,
+      "duplicate_side_effects": 0,
+      "final_status": "succeeded",
+      "group": "B",
+      "recovery_ms": 492.695,
+      "repeated_steps": 0,
+      "result_correct": true,
+      "total_ms": 1519.824,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 5,
+      "crash_after_k": 5,
+      "duplicate_side_effects": 0,
+      "final_status": "succeeded",
+      "group": "B",
+      "recovery_ms": 461.797,
+      "repeated_steps": 0,
+      "result_correct": true,
+      "total_ms": 1599.0,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 5,
+      "crash_after_k": 5,
+      "duplicate_side_effects": 0,
+      "final_status": "succeeded",
+      "group": "B",
+      "recovery_ms": 617.969,
+      "repeated_steps": 0,
+      "result_correct": true,
+      "total_ms": 2050.34,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 5,
+      "crash_after_k": 5,
+      "duplicate_side_effects": 0,
+      "final_status": "succeeded",
+      "group": "B",
+      "recovery_ms": 753.704,
+      "repeated_steps": 0,
+      "result_correct": true,
+      "total_ms": 2260.775,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 7,
+      "crash_after_k": 7,
+      "duplicate_side_effects": 0,
+      "final_status": "succeeded",
+      "group": "B",
+      "recovery_ms": 364.293,
+      "repeated_steps": 0,
+      "result_correct": true,
+      "total_ms": 2001.138,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 7,
+      "crash_after_k": 7,
+      "duplicate_side_effects": 0,
+      "final_status": "succeeded",
+      "group": "B",
+      "recovery_ms": 386.056,
+      "repeated_steps": 0,
+      "result_correct": true,
+      "total_ms": 1527.572,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 7,
+      "crash_after_k": 7,
+      "duplicate_side_effects": 0,
+      "final_status": "succeeded",
+      "group": "B",
+      "recovery_ms": 358.662,
+      "repeated_steps": 0,
+      "result_correct": true,
+      "total_ms": 2039.795,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 7,
+      "crash_after_k": 7,
+      "duplicate_side_effects": 0,
+      "final_status": "succeeded",
+      "group": "B",
+      "recovery_ms": 372.822,
+      "repeated_steps": 0,
+      "result_correct": true,
+      "total_ms": 1995.854,
+      "total_steps": 10
+    },
+    {
+      "completed_before_crash": 7,
+      "crash_after_k": 7,
+      "duplicate_side_effects": 0,
+      "final_status": "succeeded",
+      "group": "B",
+      "recovery_ms": 395.236,
+      "repeated_steps": 0,
+      "result_correct": true,
+      "total_ms": 1862.185,
+      "total_steps": 10
+    }
+  ],
+  "summary": {
+    "by_group_and_crash_point": {
+      "A": {
+        "3": {
+          "correct_rate": 1.0,
+          "correct_rounds": 5,
+          "mean_duplicate_side_effects": 3.0,
+          "mean_recovery_ms": 1023.693,
+          "mean_repeated_steps": 3.0,
+          "mean_total_ms": 2107.982,
+          "rounds": 5,
+          "sum_recovery_ms": 5118.466,
+          "sum_total_ms": 10539.91,
+          "total_duplicate_side_effects": 15,
+          "total_repeated_steps": 15
+        },
+        "5": {
+          "correct_rate": 1.0,
+          "correct_rounds": 5,
+          "mean_duplicate_side_effects": 5.0,
+          "mean_recovery_ms": 780.047,
+          "mean_repeated_steps": 5.0,
+          "mean_total_ms": 1951.646,
+          "rounds": 5,
+          "sum_recovery_ms": 3900.236,
+          "sum_total_ms": 9758.228,
+          "total_duplicate_side_effects": 25,
+          "total_repeated_steps": 25
+        },
+        "7": {
+          "correct_rate": 1.0,
+          "correct_rounds": 5,
+          "mean_duplicate_side_effects": 7.0,
+          "mean_recovery_ms": 967.683,
+          "mean_repeated_steps": 7.0,
+          "mean_total_ms": 2402.762,
+          "rounds": 5,
+          "sum_recovery_ms": 4838.416,
+          "sum_total_ms": 12013.808,
+          "total_duplicate_side_effects": 35,
+          "total_repeated_steps": 35
+        }
+      },
+      "B": {
+        "3": {
+          "correct_rate": 1.0,
+          "correct_rounds": 5,
+          "mean_duplicate_side_effects": 0.0,
+          "mean_recovery_ms": 509.611,
+          "mean_repeated_steps": 0.0,
+          "mean_total_ms": 1402.555,
+          "rounds": 5,
+          "sum_recovery_ms": 2548.055,
+          "sum_total_ms": 7012.777,
+          "total_duplicate_side_effects": 0,
+          "total_repeated_steps": 0
+        },
+        "5": {
+          "correct_rate": 1.0,
+          "correct_rounds": 5,
+          "mean_duplicate_side_effects": 0.0,
+          "mean_recovery_ms": 541.625,
+          "mean_repeated_steps": 0.0,
+          "mean_total_ms": 1774.715,
+          "rounds": 5,
+          "sum_recovery_ms": 2708.127,
+          "sum_total_ms": 8873.573,
+          "total_duplicate_side_effects": 0,
+          "total_repeated_steps": 0
+        },
+        "7": {
+          "correct_rate": 1.0,
+          "correct_rounds": 5,
+          "mean_duplicate_side_effects": 0.0,
+          "mean_recovery_ms": 375.414,
+          "mean_repeated_steps": 0.0,
+          "mean_total_ms": 1885.309,
+          "rounds": 5,
+          "sum_recovery_ms": 1877.069,
+          "sum_total_ms": 9426.544,
+          "total_duplicate_side_effects": 0,
+          "total_repeated_steps": 0
+        }
+      }
+    },
+    "comparison": {
+      "correct_rate": {
+        "A": 1.0,
+        "B": 1.0
+      },
+      "total_duplicate_side_effects": {
+        "A": 75,
+        "B": 0
+      },
+      "total_repeated_steps": {
+        "A": 75,
+        "B": 0
+      }
+    },
+    "overall": {
+      "A": {
+        "correct_rate": 1.0,
+        "correct_rounds": 15,
+        "mean_duplicate_side_effects": 5.0,
+        "mean_recovery_ms": 923.808,
+        "mean_repeated_steps": 5.0,
+        "mean_total_ms": 2154.13,
+        "rounds": 15,
+        "sum_recovery_ms": 13857.118,
+        "sum_total_ms": 32311.946,
+        "total_duplicate_side_effects": 75,
+        "total_repeated_steps": 75
+      },
+      "B": {
+        "correct_rate": 1.0,
+        "correct_rounds": 15,
+        "mean_duplicate_side_effects": 0.0,
+        "mean_recovery_ms": 475.55,
+        "mean_repeated_steps": 0.0,
+        "mean_total_ms": 1687.526,
+        "rounds": 15,
+        "sum_recovery_ms": 7133.251,
+        "sum_total_ms": 25312.894,
+        "total_duplicate_side_effects": 0,
+        "total_repeated_steps": 0
+      }
+    }
+  }
+}

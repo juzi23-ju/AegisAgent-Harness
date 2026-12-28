@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://github.com/juzi23-ju/AegisAgent-Harness
+    about: Read the AegisAgent documentation.
+  - name: Security report
+    url: https://github.com/juzi23-ju/AegisAgent-Harness/security/advisories/new
+    about: Please report security issues privately.

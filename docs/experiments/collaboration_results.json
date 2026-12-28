@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "scope": "Observational development record only; no controlled single-agent baseline; source task records are retained privately.",
+  "completed_aggregates": {
+    "overall": {
+      "sample_count": 64,
+      "token_missing_rate": 0.4375
+    }
+  },
+  "review_rounds": {
+    "by_project": {
+      "project_1": {
+        "rounds_total": 9,
+        "total_findings": 25,
+        "p1": 3
+      },
+      "project_2": {
+        "rounds_total": 9,
+        "total_findings": 31,
+        "p1": 11
+      }
+    }
+  }
+}

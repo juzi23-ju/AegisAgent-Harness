@@ -1,0 +1,11 @@
+services:
+  aegis-agent:
+    build: .
+    image: aegis-agent:latest
+    ports:
+      - "127.0.0.1:${AEGIS_PORT:-8000}:8000"
+    volumes:
+      - harness-data:/app/data
+
+volumes:
+  harness-data:

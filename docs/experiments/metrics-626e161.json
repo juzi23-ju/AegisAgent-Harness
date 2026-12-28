@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-27T17:11:51.113751+00:00",
+  "fault_injection": {
+    "passed": 6,
+    "total": 6,
+    "rate": 1.0,
+    "scenarios": [
+      {
+        "name": "上游500后重试成功",
+        "passed": true
+      },
+      {
+        "name": "模型连接拒绝失败且脱敏",
+        "passed": true
+      },
+      {
+        "name": "重复提交幂等单run",
+        "passed": true
+      },
+      {
+        "name": "审批拒绝无副作用",
+        "passed": true
+      },
+      {
+        "name": "预算上限明确拦截",
+        "passed": true
+      },
+      {
+        "name": "MCP不可达错误可读",
+        "passed": true
+      }
+    ]
+  },
+  "concurrency": {
+    "tasks": 20,
+    "duplicates": 5,
+    "unique_runs": 21,
+    "all_terminal": true,
+    "consistent": true,
+    "p50_ms": 953.0,
+    "p95_ms": 1047.0,
+    "total_ms": 2187.0
+  },
+  "evaluation": {
+    "passed": 12,
+    "total": 12,
+    "rate": 1.0
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0"
+  }
+}

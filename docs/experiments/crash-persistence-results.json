@@ -1,0 +1,1522 @@
+{
+  "experiment": "task78_crash_persistence_s1_s2_s3",
+  "generated_by": "scripts/experiments/crash_persistence.py",
+  "rounds": 10,
+  "s1": {
+    "experiment": "S1_accounting_failure_window",
+    "rounds": 10,
+    "mechanism": {
+      "rounds": 10,
+      "duplicate_side_effects": 0,
+      "duplicate_rounds": 0,
+      "entered_unknown": 10,
+      "unknown_auto_retry": 0,
+      "consistent_after_reconcile": 10,
+      "counts": {
+        "rounds": 10,
+        "duplicate_side_effects": 0,
+        "duplicate_rounds": 0,
+        "entered_unknown": 10,
+        "unknown_auto_retry": 0,
+        "consistent_after_reconcile": 10
+      },
+      "records": [
+        {
+          "round": 1,
+          "log_lines": 1,
+          "duplicate_side_effects": 0,
+          "entered_unknown": true,
+          "unknown_auto_retry": false,
+          "consistent_after_reconcile": true,
+          "final_status": "completed",
+          "child_returncode": 42
+        },
+        {
+          "round": 2,
+          "log_lines": 1,
+          "duplicate_side_effects": 0,
+          "entered_unknown": true,
+          "unknown_auto_retry": false,
+          "consistent_after_reconcile": true,
+          "final_status": "completed",
+          "child_returncode": 42
+        },
+        {
+          "round": 3,
+          "log_lines": 1,
+          "duplicate_side_effects": 0,
+          "entered_unknown": true,
+          "unknown_auto_retry": false,
+          "consistent_after_reconcile": true,
+          "final_status": "completed",
+          "child_returncode": 42
+        },
+        {
+          "round": 4,
+          "log_lines": 1,
+          "duplicate_side_effects": 0,
+          "entered_unknown": true,
+          "unknown_auto_retry": false,
+          "consistent_after_reconcile": true,
+          "final_status": "completed",
+          "child_returncode": 42
+        },
+        {
+          "round": 5,
+          "log_lines": 1,
+          "duplicate_side_effects": 0,
+          "entered_unknown": true,
+          "unknown_auto_retry": false,
+          "consistent_after_reconcile": true,
+          "final_status": "completed",
+          "child_returncode": 42
+        },
+        {
+          "round": 6,
+          "log_lines": 1,
+          "duplicate_side_effects": 0,
+          "entered_unknown": true,
+          "unknown_auto_retry": false,
+          "consistent_after_reconcile": true,
+          "final_status": "completed",
+          "child_returncode": 42
+        },
+        {
+          "round": 7,
+          "log_lines": 1,
+          "duplicate_side_effects": 0,
+          "entered_unknown": true,
+          "unknown_auto_retry": false,
+          "consistent_after_reconcile": true,
+          "final_status": "completed",
+          "child_returncode": 42
+        },
+        {
+          "round": 8,
+          "log_lines": 1,
+          "duplicate_side_effects": 0,
+          "entered_unknown": true,
+          "unknown_auto_retry": false,
+          "consistent_after_reconcile": true,
+          "final_status": "completed",
+          "child_returncode": 42
+        },
+        {
+          "round": 9,
+          "log_lines": 1,
+          "duplicate_side_effects": 0,
+          "entered_unknown": true,
+          "unknown_auto_retry": false,
+          "consistent_after_reconcile": true,
+          "final_status": "completed",
+          "child_returncode": 42
+        },
+        {
+          "round": 10,
+          "log_lines": 1,
+          "duplicate_side_effects": 0,
+          "entered_unknown": true,
+          "unknown_auto_retry": false,
+          "consistent_after_reconcile": true,
+          "final_status": "completed",
+          "child_returncode": 42
+        }
+      ]
+    },
+    "injection_b": {
+      "rounds": 10,
+      "duplicate_side_effects": 0,
+      "duplicate_rounds": 0,
+      "entered_unknown": 10,
+      "unknown_auto_retry": 0,
+      "consistent_after_reconcile": 10,
+      "counts": {
+        "rounds": 10,
+        "duplicate_side_effects": 0,
+        "duplicate_rounds": 0,
+        "entered_unknown": 10,
+        "unknown_auto_retry": 0,
+        "consistent_after_reconcile": 10
+      },
+      "records": [
+        {
+          "round": 1,
+          "log_lines": 1,
+          "duplicate_side_effects": 0,
+          "entered_unknown": true,
+          "unknown_auto_retry": false,
+          "consistent_after_reconcile": true,
+          "final_status": "completed",
+          "child_returncode": 0
+        },
+        {
+          "round": 2,
+          "log_lines": 1,
+          "duplicate_side_effects": 0,
+          "entered_unknown": true,
+          "unknown_auto_retry": false,
+          "consistent_after_reconcile": true,
+          "final_status": "completed",
+          "child_returncode": 0
+        },
+        {
+          "round": 3,
+          "log_lines": 1,
+          "duplicate_side_effects": 0,
+          "entered_unknown": true,
+          "unknown_auto_retry": false,
+          "consistent_after_reconcile": true,
+          "final_status": "completed",
+          "child_returncode": 0
+        },
+        {
+          "round": 4,
+          "log_lines": 1,
+          "duplicate_side_effects": 0,
+          "entered_unknown": true,
+          "unknown_auto_retry": false,
+          "consistent_after_reconcile": true,
+          "final_status": "completed",
+          "child_returncode": 0
+        },
+        {
+          "round": 5,
+          "log_lines": 1,
+          "duplicate_side_effects": 0,
+          "entered_unknown": true,
+          "unknown_auto_retry": false,
+          "consistent_after_reconcile": true,
+          "final_status": "completed",
+          "child_returncode": 0
+        },
+        {
+          "round": 6,
+          "log_lines": 1,
+          "duplicate_side_effects": 0,
+          "entered_unknown": true,
+          "unknown_auto_retry": false,
+          "consistent_after_reconcile": true,
+          "final_status": "completed",
+          "child_returncode": 0
+        },
+        {
+          "round": 7,
+          "log_lines": 1,
+          "duplicate_side_effects": 0,
+          "entered_unknown": true,
+          "unknown_auto_retry": false,
+          "consistent_after_reconcile": true,
+          "final_status": "completed",
+          "child_returncode": 0
+        },
+        {
+          "round": 8,
+          "log_lines": 1,
+          "duplicate_side_effects": 0,
+          "entered_unknown": true,
+          "unknown_auto_retry": false,
+          "consistent_after_reconcile": true,
+          "final_status": "completed",
+          "child_returncode": 0
+        },
+        {
+          "round": 9,
+          "log_lines": 1,
+          "duplicate_side_effects": 0,
+          "entered_unknown": true,
+          "unknown_auto_retry": false,
+          "consistent_after_reconcile": true,
+          "final_status": "completed",
+          "child_returncode": 0
+        },
+        {
+          "round": 10,
+          "log_lines": 1,
+          "duplicate_side_effects": 0,
+          "entered_unknown": true,
+          "unknown_auto_retry": false,
+          "consistent_after_reconcile": true,
+          "final_status": "completed",
+          "child_returncode": 0
+        }
+      ]
+    },
+    "ablation": {
+      "rounds": 10,
+      "duplicate_side_effects": 10,
+      "duplicate_rounds": 10,
+      "counts": {
+        "rounds": 10,
+        "duplicate_side_effects": 10,
+        "duplicate_rounds": 10
+      },
+      "records": [
+        {
+          "round": 1,
+          "child_returncode": 42,
+          "log_lines": 2,
+          "duplicate_side_effects": 1,
+          "state_after_retry": {
+            "key": "s1-abl-1",
+            "executions": 2,
+            "crashed": false
+          }
+        },
+        {
+          "round": 2,
+          "child_returncode": 42,
+          "log_lines": 2,
+          "duplicate_side_effects": 1,
+          "state_after_retry": {
+            "key": "s1-abl-2",
+            "executions": 2,
+            "crashed": false
+          }
+        },
+        {
+          "round": 3,
+          "child_returncode": 42,
+          "log_lines": 2,
+          "duplicate_side_effects": 1,
+          "state_after_retry": {
+            "key": "s1-abl-3",
+            "executions": 2,
+            "crashed": false
+          }
+        },
+        {
+          "round": 4,
+          "child_returncode": 42,
+          "log_lines": 2,
+          "duplicate_side_effects": 1,
+          "state_after_retry": {
+            "key": "s1-abl-4",
+            "executions": 2,
+            "crashed": false
+          }
+        },
+        {
+          "round": 5,
+          "child_returncode": 42,
+          "log_lines": 2,
+          "duplicate_side_effects": 1,
+          "state_after_retry": {
+            "key": "s1-abl-5",
+            "executions": 2,
+            "crashed": false
+          }
+        },
+        {
+          "round": 6,
+          "child_returncode": 42,
+          "log_lines": 2,
+          "duplicate_side_effects": 1,
+          "state_after_retry": {
+            "key": "s1-abl-6",
+            "executions": 2,
+            "crashed": false
+          }
+        },
+        {
+          "round": 7,
+          "child_returncode": 42,
+          "log_lines": 2,
+          "duplicate_side_effects": 1,
+          "state_after_retry": {
+            "key": "s1-abl-7",
+            "executions": 2,
+            "crashed": false
+          }
+        },
+        {
+          "round": 8,
+          "child_returncode": 42,
+          "log_lines": 2,
+          "duplicate_side_effects": 1,
+          "state_after_retry": {
+            "key": "s1-abl-8",
+            "executions": 2,
+            "crashed": false
+          }
+        },
+        {
+          "round": 9,
+          "child_returncode": 42,
+          "log_lines": 2,
+          "duplicate_side_effects": 1,
+          "state_after_retry": {
+            "key": "s1-abl-9",
+            "executions": 2,
+            "crashed": false
+          }
+        },
+        {
+          "round": 10,
+          "child_returncode": 42,
+          "log_lines": 2,
+          "duplicate_side_effects": 1,
+          "state_after_retry": {
+            "key": "s1-abl-10",
+            "executions": 2,
+            "crashed": false
+          }
+        }
+      ]
+    },
+    "limitations": [
+      "单机本地文件系统实验：不覆盖多节点、分布式复制或共享存储一致性。",
+      "Fake/用户态仿真：损坏由普通文件截断与字节覆盖制造，崩溃由 os._exit(42) 制造，非真实硬件故障。",
+      "非掉电语义：未模拟写缓存丢失、fsync 撕裂、电源故障时序与块设备/扇区级错误。",
+      "样本量有限且 SQLite 行为依赖版本/页大小；WAL 恢复依赖 SQLite 自身恢复逻辑。"
+    ]
+  },
+  "s2": {
+    "experiment": "S2_intra_step_crash",
+    "rounds": 10,
+    "mechanism": {
+      "rounds": 10,
+      "duplicate": 0,
+      "duplicate_rounds": 0,
+      "lost": 0,
+      "final_consistent": 10,
+      "counts": {
+        "rounds": 10,
+        "duplicate": 0,
+        "duplicate_rounds": 0,
+        "lost": 0,
+        "final_consistent": 10
+      },
+      "records": [
+        {
+          "round": 1,
+          "child_returncode": 42,
+          "phase1_after_crash": 1,
+          "phase1_lines": 1,
+          "phase2_lines": 0,
+          "duplicate": 0,
+          "lost": false,
+          "final_status": "failed",
+          "final_consistent": true
+        },
+        {
+          "round": 2,
+          "child_returncode": 42,
+          "phase1_after_crash": 1,
+          "phase1_lines": 1,
+          "phase2_lines": 0,
+          "duplicate": 0,
+          "lost": false,
+          "final_status": "failed",
+          "final_consistent": true
+        },
+        {
+          "round": 3,
+          "child_returncode": 42,
+          "phase1_after_crash": 1,
+          "phase1_lines": 1,
+          "phase2_lines": 0,
+          "duplicate": 0,
+          "lost": false,
+          "final_status": "failed",
+          "final_consistent": true
+        },
+        {
+          "round": 4,
+          "child_returncode": 42,
+          "phase1_after_crash": 1,
+          "phase1_lines": 1,
+          "phase2_lines": 0,
+          "duplicate": 0,
+          "lost": false,
+          "final_status": "failed",
+          "final_consistent": true
+        },
+        {
+          "round": 5,
+          "child_returncode": 42,
+          "phase1_after_crash": 1,
+          "phase1_lines": 1,
+          "phase2_lines": 0,
+          "duplicate": 0,
+          "lost": false,
+          "final_status": "failed",
+          "final_consistent": true
+        },
+        {
+          "round": 6,
+          "child_returncode": 42,
+          "phase1_after_crash": 1,
+          "phase1_lines": 1,
+          "phase2_lines": 0,
+          "duplicate": 0,
+          "lost": false,
+          "final_status": "failed",
+          "final_consistent": true
+        },
+        {
+          "round": 7,
+          "child_returncode": 42,
+          "phase1_after_crash": 1,
+          "phase1_lines": 1,
+          "phase2_lines": 0,
+          "duplicate": 0,
+          "lost": false,
+          "final_status": "failed",
+          "final_consistent": true
+        },
+        {
+          "round": 8,
+          "child_returncode": 42,
+          "phase1_after_crash": 1,
+          "phase1_lines": 1,
+          "phase2_lines": 0,
+          "duplicate": 0,
+          "lost": false,
+          "final_status": "failed",
+          "final_consistent": true
+        },
+        {
+          "round": 9,
+          "child_returncode": 42,
+          "phase1_after_crash": 1,
+          "phase1_lines": 1,
+          "phase2_lines": 0,
+          "duplicate": 0,
+          "lost": false,
+          "final_status": "failed",
+          "final_consistent": true
+        },
+        {
+          "round": 10,
+          "child_returncode": 42,
+          "phase1_after_crash": 1,
+          "phase1_lines": 1,
+          "phase2_lines": 0,
+          "duplicate": 0,
+          "lost": false,
+          "final_status": "failed",
+          "final_consistent": true
+        }
+      ]
+    },
+    "ablation": {
+      "rounds": 10,
+      "duplicate": 10,
+      "duplicate_rounds": 10,
+      "lost": 10,
+      "final_consistent": 0,
+      "counts": {
+        "rounds": 10,
+        "duplicate": 10,
+        "duplicate_rounds": 10,
+        "lost": 10,
+        "final_consistent": 0
+      },
+      "records": [
+        {
+          "round": 1,
+          "child_returncode": 42,
+          "phase1_after_crash": 1,
+          "phase1_lines": 2,
+          "phase2_lines": 1,
+          "duplicate": 1,
+          "lost": true,
+          "final_consistent": false
+        },
+        {
+          "round": 2,
+          "child_returncode": 42,
+          "phase1_after_crash": 1,
+          "phase1_lines": 2,
+          "phase2_lines": 1,
+          "duplicate": 1,
+          "lost": true,
+          "final_consistent": false
+        },
+        {
+          "round": 3,
+          "child_returncode": 42,
+          "phase1_after_crash": 1,
+          "phase1_lines": 2,
+          "phase2_lines": 1,
+          "duplicate": 1,
+          "lost": true,
+          "final_consistent": false
+        },
+        {
+          "round": 4,
+          "child_returncode": 42,
+          "phase1_after_crash": 1,
+          "phase1_lines": 2,
+          "phase2_lines": 1,
+          "duplicate": 1,
+          "lost": true,
+          "final_consistent": false
+        },
+        {
+          "round": 5,
+          "child_returncode": 42,
+          "phase1_after_crash": 1,
+          "phase1_lines": 2,
+          "phase2_lines": 1,
+          "duplicate": 1,
+          "lost": true,
+          "final_consistent": false
+        },
+        {
+          "round": 6,
+          "child_returncode": 42,
+          "phase1_after_crash": 1,
+          "phase1_lines": 2,
+          "phase2_lines": 1,
+          "duplicate": 1,
+          "lost": true,
+          "final_consistent": false
+        },
+        {
+          "round": 7,
+          "child_returncode": 42,
+          "phase1_after_crash": 1,
+          "phase1_lines": 2,
+          "phase2_lines": 1,
+          "duplicate": 1,
+          "lost": true,
+          "final_consistent": false
+        },
+        {
+          "round": 8,
+          "child_returncode": 42,
+          "phase1_after_crash": 1,
+          "phase1_lines": 2,
+          "phase2_lines": 1,
+          "duplicate": 1,
+          "lost": true,
+          "final_consistent": false
+        },
+        {
+          "round": 9,
+          "child_returncode": 42,
+          "phase1_after_crash": 1,
+          "phase1_lines": 2,
+          "phase2_lines": 1,
+          "duplicate": 1,
+          "lost": true,
+          "final_consistent": false
+        },
+        {
+          "round": 10,
+          "child_returncode": 42,
+          "phase1_after_crash": 1,
+          "phase1_lines": 2,
+          "phase2_lines": 1,
+          "duplicate": 1,
+          "lost": true,
+          "final_consistent": false
+        }
+      ]
+    },
+    "definitions": {
+      "duplicate": "phase1 日志行数-1（重复执行 phase1 的次数）",
+      "lost": "phase1 已发生但系统无记录且无 unknown",
+      "final_consistent": "duplicate==0 且 lost==0 且 phase1=1、phase2=0、idem=failed、ledger=released、无 unknown"
+    },
+    "limitations": [
+      "单机本地文件系统实验：不覆盖多节点、分布式复制或共享存储一致性。",
+      "Fake/用户态仿真：损坏由普通文件截断与字节覆盖制造，崩溃由 os._exit(42) 制造，非真实硬件故障。",
+      "非掉电语义：未模拟写缓存丢失、fsync 撕裂、电源故障时序与块设备/扇区级错误。",
+      "样本量有限且 SQLite 行为依赖版本/页大小；WAL 恢复依赖 SQLite 自身恢复逻辑。"
+    ]
+  },
+  "s3": {
+    "experiment": "S3_crash_persistence_corruption",
+    "generated_by": "scripts/experiments/crash_persistence.py",
+    "rounds": 10,
+    "records_per_db": 10,
+    "corruptions": [
+      "truncate_zero",
+      "truncate_one_third",
+      "garbage_head_100"
+    ],
+    "sqlite": {
+      "truncate_zero": {
+        "rounds": 10,
+        "opened_ok": 10,
+        "errors": 10,
+        "error_types": {
+          "OperationalError": 10
+        },
+        "rows_seen_distribution": {
+          "none": 10
+        },
+        "silent_empty": 0,
+        "records": [
+          {
+            "opened_ok": true,
+            "error_type": "OperationalError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 1,
+            "corruption": "truncate_zero"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "OperationalError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 2,
+            "corruption": "truncate_zero"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "OperationalError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 3,
+            "corruption": "truncate_zero"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "OperationalError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 4,
+            "corruption": "truncate_zero"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "OperationalError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 5,
+            "corruption": "truncate_zero"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "OperationalError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 6,
+            "corruption": "truncate_zero"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "OperationalError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 7,
+            "corruption": "truncate_zero"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "OperationalError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 8,
+            "corruption": "truncate_zero"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "OperationalError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 9,
+            "corruption": "truncate_zero"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "OperationalError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 10,
+            "corruption": "truncate_zero"
+          }
+        ]
+      },
+      "truncate_one_third": {
+        "rounds": 10,
+        "opened_ok": 10,
+        "errors": 10,
+        "error_types": {
+          "DatabaseError": 10
+        },
+        "rows_seen_distribution": {
+          "none": 10
+        },
+        "silent_empty": 0,
+        "records": [
+          {
+            "opened_ok": true,
+            "error_type": "DatabaseError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 1,
+            "corruption": "truncate_one_third"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "DatabaseError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 2,
+            "corruption": "truncate_one_third"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "DatabaseError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 3,
+            "corruption": "truncate_one_third"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "DatabaseError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 4,
+            "corruption": "truncate_one_third"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "DatabaseError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 5,
+            "corruption": "truncate_one_third"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "DatabaseError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 6,
+            "corruption": "truncate_one_third"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "DatabaseError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 7,
+            "corruption": "truncate_one_third"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "DatabaseError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 8,
+            "corruption": "truncate_one_third"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "DatabaseError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 9,
+            "corruption": "truncate_one_third"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "DatabaseError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 10,
+            "corruption": "truncate_one_third"
+          }
+        ]
+      },
+      "garbage_head_100": {
+        "rounds": 10,
+        "opened_ok": 10,
+        "errors": 10,
+        "error_types": {
+          "DatabaseError": 10
+        },
+        "rows_seen_distribution": {
+          "none": 10
+        },
+        "silent_empty": 0,
+        "records": [
+          {
+            "opened_ok": true,
+            "error_type": "DatabaseError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 1,
+            "corruption": "garbage_head_100"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "DatabaseError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 2,
+            "corruption": "garbage_head_100"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "DatabaseError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 3,
+            "corruption": "garbage_head_100"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "DatabaseError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 4,
+            "corruption": "garbage_head_100"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "DatabaseError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 5,
+            "corruption": "garbage_head_100"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "DatabaseError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 6,
+            "corruption": "garbage_head_100"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "DatabaseError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 7,
+            "corruption": "garbage_head_100"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "DatabaseError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 8,
+            "corruption": "garbage_head_100"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "DatabaseError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 9,
+            "corruption": "garbage_head_100"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "DatabaseError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 10,
+            "corruption": "garbage_head_100"
+          }
+        ]
+      }
+    },
+    "json": {
+      "truncate_zero": {
+        "rounds": 10,
+        "opened_ok": 10,
+        "errors": 10,
+        "error_types": {
+          "JSONDecodeError": 10
+        },
+        "rows_seen_distribution": {
+          "none": 10
+        },
+        "silent_empty": 0,
+        "records": [
+          {
+            "opened_ok": true,
+            "error_type": "JSONDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 1,
+            "corruption": "truncate_zero"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "JSONDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 2,
+            "corruption": "truncate_zero"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "JSONDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 3,
+            "corruption": "truncate_zero"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "JSONDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 4,
+            "corruption": "truncate_zero"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "JSONDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 5,
+            "corruption": "truncate_zero"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "JSONDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 6,
+            "corruption": "truncate_zero"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "JSONDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 7,
+            "corruption": "truncate_zero"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "JSONDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 8,
+            "corruption": "truncate_zero"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "JSONDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 9,
+            "corruption": "truncate_zero"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "JSONDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 10,
+            "corruption": "truncate_zero"
+          }
+        ]
+      },
+      "truncate_one_third": {
+        "rounds": 10,
+        "opened_ok": 10,
+        "errors": 10,
+        "error_types": {
+          "JSONDecodeError": 10
+        },
+        "rows_seen_distribution": {
+          "none": 10
+        },
+        "silent_empty": 0,
+        "records": [
+          {
+            "opened_ok": true,
+            "error_type": "JSONDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 1,
+            "corruption": "truncate_one_third"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "JSONDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 2,
+            "corruption": "truncate_one_third"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "JSONDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 3,
+            "corruption": "truncate_one_third"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "JSONDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 4,
+            "corruption": "truncate_one_third"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "JSONDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 5,
+            "corruption": "truncate_one_third"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "JSONDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 6,
+            "corruption": "truncate_one_third"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "JSONDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 7,
+            "corruption": "truncate_one_third"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "JSONDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 8,
+            "corruption": "truncate_one_third"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "JSONDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 9,
+            "corruption": "truncate_one_third"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "JSONDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 10,
+            "corruption": "truncate_one_third"
+          }
+        ]
+      },
+      "garbage_head_100": {
+        "rounds": 10,
+        "opened_ok": 10,
+        "errors": 10,
+        "error_types": {
+          "UnicodeDecodeError": 10
+        },
+        "rows_seen_distribution": {
+          "none": 10
+        },
+        "silent_empty": 0,
+        "records": [
+          {
+            "opened_ok": true,
+            "error_type": "UnicodeDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 1,
+            "corruption": "garbage_head_100"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "UnicodeDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 2,
+            "corruption": "garbage_head_100"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "UnicodeDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 3,
+            "corruption": "garbage_head_100"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "UnicodeDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 4,
+            "corruption": "garbage_head_100"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "UnicodeDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 5,
+            "corruption": "garbage_head_100"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "UnicodeDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 6,
+            "corruption": "garbage_head_100"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "UnicodeDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 7,
+            "corruption": "garbage_head_100"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "UnicodeDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 8,
+            "corruption": "garbage_head_100"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "UnicodeDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 9,
+            "corruption": "garbage_head_100"
+          },
+          {
+            "opened_ok": true,
+            "error_type": "UnicodeDecodeError",
+            "rows_seen": null,
+            "silent_empty": false,
+            "round": 10,
+            "corruption": "garbage_head_100"
+          }
+        ]
+      }
+    },
+    "wal": {
+      "scenario": "wal_insert_10_no_checkpoint_child_os_exit_42",
+      "expected_rows": 10,
+      "child_returncode": 42,
+      "child_stdout": "",
+      "child_stderr": "",
+      "wal_file_present_before_reopen": true,
+      "shm_file_present_before_reopen": true,
+      "opened_ok": true,
+      "error_type": null,
+      "rows_after_reopen": 10,
+      "silent_empty": false,
+      "recovered": true
+    },
+    "production_zero_byte": {
+      "scenario": "production_store_truncate_zero_byte_then_reopen",
+      "rounds": 10,
+      "opened_ok": false,
+      "opened_ok_rounds": 0,
+      "error_rounds": 10,
+      "records_zero_rounds": 0,
+      "silent_rebuild_empty_rounds": 0,
+      "silent_rebuild_empty": false,
+      "records_after": null,
+      "verdict": "error",
+      "records": [
+        {
+          "round": 1,
+          "records_before": 1,
+          "db_size_before": 28672,
+          "db_size_after_truncate": 0,
+          "opened_ok": false,
+          "error_type": "StateConflict",
+          "records_after": null,
+          "silent_rebuild_empty": false
+        },
+        {
+          "round": 2,
+          "records_before": 1,
+          "db_size_before": 28672,
+          "db_size_after_truncate": 0,
+          "opened_ok": false,
+          "error_type": "StateConflict",
+          "records_after": null,
+          "silent_rebuild_empty": false
+        },
+        {
+          "round": 3,
+          "records_before": 1,
+          "db_size_before": 28672,
+          "db_size_after_truncate": 0,
+          "opened_ok": false,
+          "error_type": "StateConflict",
+          "records_after": null,
+          "silent_rebuild_empty": false
+        },
+        {
+          "round": 4,
+          "records_before": 1,
+          "db_size_before": 28672,
+          "db_size_after_truncate": 0,
+          "opened_ok": false,
+          "error_type": "StateConflict",
+          "records_after": null,
+          "silent_rebuild_empty": false
+        },
+        {
+          "round": 5,
+          "records_before": 1,
+          "db_size_before": 28672,
+          "db_size_after_truncate": 0,
+          "opened_ok": false,
+          "error_type": "StateConflict",
+          "records_after": null,
+          "silent_rebuild_empty": false
+        },
+        {
+          "round": 6,
+          "records_before": 1,
+          "db_size_before": 28672,
+          "db_size_after_truncate": 0,
+          "opened_ok": false,
+          "error_type": "StateConflict",
+          "records_after": null,
+          "silent_rebuild_empty": false
+        },
+        {
+          "round": 7,
+          "records_before": 1,
+          "db_size_before": 28672,
+          "db_size_after_truncate": 0,
+          "opened_ok": false,
+          "error_type": "StateConflict",
+          "records_after": null,
+          "silent_rebuild_empty": false
+        },
+        {
+          "round": 8,
+          "records_before": 1,
+          "db_size_before": 28672,
+          "db_size_after_truncate": 0,
+          "opened_ok": false,
+          "error_type": "StateConflict",
+          "records_after": null,
+          "silent_rebuild_empty": false
+        },
+        {
+          "round": 9,
+          "records_before": 1,
+          "db_size_before": 28672,
+          "db_size_after_truncate": 0,
+          "opened_ok": false,
+          "error_type": "StateConflict",
+          "records_after": null,
+          "silent_rebuild_empty": false
+        },
+        {
+          "round": 10,
+          "records_before": 1,
+          "db_size_before": 28672,
+          "db_size_after_truncate": 0,
+          "opened_ok": false,
+          "error_type": "StateConflict",
+          "records_after": null,
+          "silent_rebuild_empty": false
+        }
+      ]
+    },
+    "counts": {
+      "sqlite": {
+        "total_rounds": 30,
+        "opened_ok": 30,
+        "errors": 30,
+        "silent_empty": 0,
+        "silent_empty_by_corruption": {
+          "truncate_zero": 0,
+          "truncate_one_third": 0,
+          "garbage_head_100": 0
+        },
+        "rows_seen_distribution_by_corruption": {
+          "truncate_zero": {
+            "none": 10
+          },
+          "truncate_one_third": {
+            "none": 10
+          },
+          "garbage_head_100": {
+            "none": 10
+          }
+        }
+      },
+      "json": {
+        "total_rounds": 30,
+        "opened_ok": 30,
+        "errors": 30,
+        "silent_empty": 0,
+        "silent_empty_by_corruption": {
+          "truncate_zero": 0,
+          "truncate_one_third": 0,
+          "garbage_head_100": 0
+        },
+        "rows_seen_distribution_by_corruption": {
+          "truncate_zero": {
+            "none": 10
+          },
+          "truncate_one_third": {
+            "none": 10
+          },
+          "garbage_head_100": {
+            "none": 10
+          }
+        }
+      },
+      "silent_loss_comparison": {
+        "definition": "opened_ok 且无 error 且 rows_seen == 0 记为 silent_empty",
+        "sqlite_silent_empty": 0,
+        "json_silent_empty": 0,
+        "note": "SQLite 损坏后倾向抛错（fail-loud）；JSON 解析失败同样抛错。0 字节 SQLite 可被打开但查询 records 报表不存在，按定义不计为静默空库。"
+      },
+      "wal": {
+        "expected_rows": 10,
+        "rows_after_reopen": 10,
+        "recovered": true,
+        "child_returncode": 42,
+        "wal_file_present_before_reopen": true
+      }
+    },
+    "limitations": [
+      "单机本地文件系统实验：不覆盖多节点、分布式复制或共享存储一致性。",
+      "Fake/用户态仿真：损坏由普通文件截断与字节覆盖制造，崩溃由 os._exit(42) 制造，非真实硬件故障。",
+      "非掉电语义：未模拟写缓存丢失、fsync 撕裂、电源故障时序与块设备/扇区级错误。",
+      "样本量有限且 SQLite 行为依赖版本/页大小；WAL 恢复依赖 SQLite 自身恢复逻辑。"
+    ]
+  },
+  "production_zero_byte": {
+    "scenario": "production_store_truncate_zero_byte_then_reopen",
+    "rounds": 10,
+    "opened_ok": false,
+    "opened_ok_rounds": 0,
+    "error_rounds": 10,
+    "records_zero_rounds": 0,
+    "silent_rebuild_empty_rounds": 0,
+    "silent_rebuild_empty": false,
+    "records_after": null,
+    "verdict": "error",
+    "records": [
+      {
+        "round": 1,
+        "records_before": 1,
+        "db_size_before": 28672,
+        "db_size_after_truncate": 0,
+        "opened_ok": false,
+        "error_type": "StateConflict",
+        "records_after": null,
+        "silent_rebuild_empty": false
+      },
+      {
+        "round": 2,
+        "records_before": 1,
+        "db_size_before": 28672,
+        "db_size_after_truncate": 0,
+        "opened_ok": false,
+        "error_type": "StateConflict",
+        "records_after": null,
+        "silent_rebuild_empty": false
+      },
+      {
+        "round": 3,
+        "records_before": 1,
+        "db_size_before": 28672,
+        "db_size_after_truncate": 0,
+        "opened_ok": false,
+        "error_type": "StateConflict",
+        "records_after": null,
+        "silent_rebuild_empty": false
+      },
+      {
+        "round": 4,
+        "records_before": 1,
+        "db_size_before": 28672,
+        "db_size_after_truncate": 0,
+        "opened_ok": false,
+        "error_type": "StateConflict",
+        "records_after": null,
+        "silent_rebuild_empty": false
+      },
+      {
+        "round": 5,
+        "records_before": 1,
+        "db_size_before": 28672,
+        "db_size_after_truncate": 0,
+        "opened_ok": false,
+        "error_type": "StateConflict",
+        "records_after": null,
+        "silent_rebuild_empty": false
+      },
+      {
+        "round": 6,
+        "records_before": 1,
+        "db_size_before": 28672,
+        "db_size_after_truncate": 0,
+        "opened_ok": false,
+        "error_type": "StateConflict",
+        "records_after": null,
+        "silent_rebuild_empty": false
+      },
+      {
+        "round": 7,
+        "records_before": 1,
+        "db_size_before": 28672,
+        "db_size_after_truncate": 0,
+        "opened_ok": false,
+        "error_type": "StateConflict",
+        "records_after": null,
+        "silent_rebuild_empty": false
+      },
+      {
+        "round": 8,
+        "records_before": 1,
+        "db_size_before": 28672,
+        "db_size_after_truncate": 0,
+        "opened_ok": false,
+        "error_type": "StateConflict",
+        "records_after": null,
+        "silent_rebuild_empty": false
+      },
+      {
+        "round": 9,
+        "records_before": 1,
+        "db_size_before": 28672,
+        "db_size_after_truncate": 0,
+        "opened_ok": false,
+        "error_type": "StateConflict",
+        "records_after": null,
+        "silent_rebuild_empty": false
+      },
+      {
+        "round": 10,
+        "records_before": 1,
+        "db_size_before": 28672,
+        "db_size_after_truncate": 0,
+        "opened_ok": false,
+        "error_type": "StateConflict",
+        "records_after": null,
+        "silent_rebuild_empty": false
+      }
+    ]
+  },
+  "limitations": [
+    "单机本地文件系统实验：不覆盖多节点、分布式复制或共享存储一致性。",
+    "Fake/用户态仿真：损坏由普通文件截断与字节覆盖制造，崩溃由 os._exit(42) 制造，非真实硬件故障。",
+    "非掉电语义：未模拟写缓存丢失、fsync 撕裂、电源故障时序与块设备/扇区级错误。",
+    "样本量有限且 SQLite 行为依赖版本/页大小；WAL 恢复依赖 SQLite 自身恢复逻辑。"
+  ]
+}

@@ -1,0 +1,229 @@
+[
+  {
+    "scenario": "provider_429_retry_after_success",
+    "label": "429 + Retry-After 后成功",
+    "trials": 1,
+    "successes": 1,
+    "attempts": [
+      2
+    ],
+    "side_effects": 0,
+    "duplicate_side_effects": 0,
+    "unknown_auto_retries": 0,
+    "notes": "429 + Retry-After=2s：等待 2.0s 后第 2 次请求成功；SDK 隐式重试 num_retries=0"
+  },
+  {
+    "scenario": "provider_connection_failure_success",
+    "label": "连接失败后成功",
+    "trials": 1,
+    "successes": 1,
+    "attempts": [
+      2
+    ],
+    "side_effects": 0,
+    "duplicate_side_effects": 0,
+    "unknown_auto_retries": 0,
+    "notes": "首次 ConnectionError 后按策略退避，第 2 次成功"
+  },
+  {
+    "scenario": "provider_5xx_success",
+    "label": "5xx 后成功",
+    "trials": 4,
+    "successes": 4,
+    "attempts": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "side_effects": 0,
+    "duplicate_side_effects": 0,
+    "unknown_auto_retries": 0,
+    "notes": "500/502/503/504 各自在第 2 次尝试成功"
+  },
+  {
+    "scenario": "provider_auth_401_403_no_retry",
+    "label": "鉴权失败(401/403)不重试",
+    "trials": 2,
+    "successes": 2,
+    "attempts": [
+      1,
+      1
+    ],
+    "side_effects": 0,
+    "duplicate_side_effects": 0,
+    "unknown_auto_retries": 0,
+    "notes": "401/403 不可重试：每次调用尝试次数=1，无休眠"
+  },
+  {
+    "scenario": "provider_stream_interrupted_after_delivery_no_retry",
+    "label": "流中断(已交付后)不透明重试",
+    "trials": 1,
+    "successes": 1,
+    "attempts": [
+      1
+    ],
+    "side_effects": 0,
+    "duplicate_side_effects": 0,
+    "unknown_auto_retries": 0,
+    "notes": "首个 chunk 已交付后流中断：不透明重放次数=0，仅 1 次请求"
+  },
+  {
+    "scenario": "retry_budget_exhausted_stops",
+    "label": "预算不足终止",
+    "trials": 1,
+    "successes": 1,
+    "attempts": [
+      1
+    ],
+    "side_effects": 0,
+    "duplicate_side_effects": 0,
+    "unknown_auto_retries": 0,
+    "notes": "预算只允许 1 次执行；第 2 次预留被拒绝后终止，未继续到 max_retries=5"
+  },
+  {
+    "scenario": "retry_deadline_exhausted_stops",
+    "label": "deadline 耗尽终止",
+    "trials": 2,
+    "successes": 2,
+    "attempts": [
+      2,
+      2
+    ],
+    "side_effects": 0,
+    "duplicate_side_effects": 0,
+    "unknown_auto_retries": 0,
+    "notes": "工具与模型适配器在 deadline=2.5 下均只执行 2 次尝试(t=0,1)，未跨越 deadline"
+  },
+  {
+    "scenario": "tool_pre_execution_failure_retry_success",
+    "label": "工具执行前失败重试成功",
+    "trials": 2,
+    "successes": 2,
+    "attempts": [
+      2,
+      2
+    ],
+    "side_effects": 1,
+    "duplicate_side_effects": 0,
+    "unknown_auto_retries": 0,
+    "notes": "read_only 2 次调用后成功；write 仅显式声明未执行(BackendFailure safe_to_retry=True)才在同一审批/Ledger 预留内重试，提交副作用 1 次"
+  },
+  {
+    "scenario": "write_tool_post_commit_response_lost_no_rerun",
+    "label": "提交后响应丢失不重跑(write unknown)",
+    "trials": 1,
+    "successes": 1,
+    "attempts": [
+      1
+    ],
+    "side_effects": 1,
+    "duplicate_side_effects": 0,
+    "unknown_auto_retries": 0,
+    "notes": "write 提交后响应丢失→unknown 并冻结 Ledger；再次同键投递仍抛 IdempotencyUnknownError，不重跑、不消费新审批令牌"
+  },
+  {
+    "scenario": "concurrent_same_key_single_side_effect",
+    "label": "并发重复同键仅一次副作用",
+    "trials": 1,
+    "successes": 1,
+    "attempts": [
+      1
+    ],
+    "side_effects": 1,
+    "duplicate_side_effects": 0,
+    "unknown_auto_retries": 0,
+    "notes": "5 个并发同键写调用(各持同键有效审批令牌)仅 1 次实际执行/1 次副作用，其余等待并返回首结果"
+  },
+  {
+    "scenario": "crash_recovery_completed_first_result",
+    "label": "崩溃恢复:新实例返回首结果",
+    "trials": 1,
+    "successes": 1,
+    "attempts": [
+      1
+    ],
+    "side_effects": 1,
+    "duplicate_side_effects": 0,
+    "unknown_auto_retries": 0,
+    "notes": "新 ControlStore/Dispatcher/Ledger 实例同键重放返回首结果，重启后工具执行 0 次(累计 1 次)，Ledger 仍为 settled"
+  },
+  {
+    "scenario": "crash_recovery_unknown_no_rerun",
+    "label": "崩溃恢复:unknown 不重跑",
+    "trials": 1,
+    "successes": 1,
+    "attempts": [
+      1
+    ],
+    "side_effects": 1,
+    "duplicate_side_effects": 0,
+    "unknown_auto_retries": 0,
+    "notes": "首实例提交后 unknown 并冻结 Ledger；新实例同键调用仍抛 IdempotencyUnknownError，重启后工具执行 0 次(累计 1 次)"
+  },
+  {
+    "scenario": "ledger_settle_failure_no_duplicate",
+    "label": "Ledger 写入失败:settle 失败不重复副作用",
+    "trials": 1,
+    "successes": 1,
+    "attempts": [
+      1
+    ],
+    "side_effects": 1,
+    "duplicate_side_effects": 0,
+    "unknown_auto_retries": 0,
+    "notes": "ledger.settle 写入失败时异常上抛(非静默成功)且 H2 转 unknown；未知期间不自动重跑；reconcile completed 后 Ledger 收敛 settled，副作用仍为 1"
+  },
+  {
+    "scenario": "ledger_reserve_failure_no_side_effect",
+    "label": "Ledger 写入失败:reserve 失败 fail-closed",
+    "trials": 1,
+    "successes": 1,
+    "attempts": [
+      1
+    ],
+    "side_effects": 1,
+    "duplicate_side_effects": 0,
+    "unknown_auto_retries": 0,
+    "notes": "ledger.reserve 写入失败时工具执行 0 次、H2 预留释放、异常上抛；首次令牌已消费，换新令牌后执行 1 次并 settle"
+  },
+  {
+    "scenario": "ledger_freeze_failure_unknown_authoritative",
+    "label": "Ledger 写入失败:freeze 失败仍以 unknown 为准",
+    "trials": 1,
+    "successes": 1,
+    "attempts": [
+      1
+    ],
+    "side_effects": 1,
+    "duplicate_side_effects": 0,
+    "unknown_auto_retries": 0,
+    "notes": "ledger.freeze 写入失败仍抛 IdempotencyUnknownError(unknown 以 H2 为准)；同键重试不重跑，Ledger 停留 reserved；reconcile completed 后收敛 settled"
+  },
+  {
+    "scenario": "ledger_release_failure_no_side_effect",
+    "label": "Ledger 写入失败:release 失败上抛错误",
+    "trials": 1,
+    "successes": 1,
+    "attempts": [
+      1
+    ],
+    "side_effects": 0,
+    "duplicate_side_effects": 0,
+    "unknown_auto_retries": 0,
+    "notes": "ledger.release 写入失败时异常上抛且无副作用；H2 转 unknown 不阻塞等待，未知不自动重跑；reconcile failed 后 Ledger 收敛 released"
+  },
+  {
+    "scenario": "expired_approval_not_executed",
+    "label": "审批过期不执行",
+    "trials": 1,
+    "successes": 1,
+    "attempts": [
+      0
+    ],
+    "side_effects": 0,
+    "duplicate_side_effects": 0,
+    "unknown_auto_retries": 0,
+    "notes": "过期审批令牌被拒(LA-APPROVAL expired)：工具执行 0 次、令牌未消费、无 H2 预留、Ledger 无预留"
+  }
+]

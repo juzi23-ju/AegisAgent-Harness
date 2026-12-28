@@ -1,0 +1,2558 @@
+[
+  {
+    "rep": 1,
+    "workers": 4,
+    "n": 100,
+    "queue_ms": {
+      "p50": 84.985,
+      "p95": 127.631,
+      "p99": 128.617,
+      "sample_count": 100
+    },
+    "cpu_s": 0.25,
+    "submissions": 100,
+    "expected_submissions": 100,
+    "unique_idempotency_keys": 100,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 100
+    },
+    "succeeded": 100,
+    "failed": 0,
+    "unique_runs": 100,
+    "unique_run_statuses": {
+      "succeeded": 100
+    },
+    "returned_run_id_count": 100,
+    "unique_returned_run_ids": 100,
+    "side_effects": 100,
+    "total_elapsed_ms": 336.743,
+    "submit_phase_ms": 218.657,
+    "submit_returned_count": 100,
+    "submit_qps": 457.338,
+    "terminal_reached_count": 100,
+    "terminal_qps": 296.962,
+    "submit_latency_ms": {
+      "p50": 82.78,
+      "p95": 203.813,
+      "p99": 214.727,
+      "sample_count": 100
+    },
+    "terminal_latency_ms": {
+      "p50": 181.403,
+      "p95": 326.868,
+      "p99": 335.613,
+      "sample_count": 100
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 12,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 150.462,
+        "mean": 67.735
+      },
+      "rss_mb": {
+        "peak": 60.332,
+        "mean": 60.198
+      },
+      "threads": {
+        "peak": 108.0,
+        "mean": 107.917
+      }
+    }
+  },
+  {
+    "rep": 1,
+    "workers": 8,
+    "n": 100,
+    "queue_ms": {
+      "p50": 5.051,
+      "p95": 7.403,
+      "p99": 9.24,
+      "sample_count": 100
+    },
+    "cpu_s": 0.09375,
+    "submissions": 100,
+    "expected_submissions": 100,
+    "unique_idempotency_keys": 100,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 100
+    },
+    "succeeded": 100,
+    "failed": 0,
+    "unique_runs": 100,
+    "unique_run_statuses": {
+      "succeeded": 100
+    },
+    "returned_run_id_count": 100,
+    "unique_returned_run_ids": 100,
+    "side_effects": 100,
+    "total_elapsed_ms": 222.214,
+    "submit_phase_ms": 210.709,
+    "submit_returned_count": 100,
+    "submit_qps": 474.589,
+    "terminal_reached_count": 100,
+    "terminal_qps": 450.016,
+    "submit_latency_ms": {
+      "p50": 103.704,
+      "p95": 200.008,
+      "p99": 207.051,
+      "sample_count": 100
+    },
+    "terminal_latency_ms": {
+      "p50": 117.946,
+      "p95": 213.546,
+      "p99": 220.065,
+      "sample_count": 100
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 8,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 60.605,
+        "mean": 39.076
+      },
+      "rss_mb": {
+        "peak": 60.801,
+        "mean": 60.664
+      },
+      "threads": {
+        "peak": 112.0,
+        "mean": 111.875
+      }
+    }
+  },
+  {
+    "rep": 1,
+    "workers": 16,
+    "n": 100,
+    "queue_ms": {
+      "p50": 4.606,
+      "p95": 8.027,
+      "p99": 8.801,
+      "sample_count": 100
+    },
+    "cpu_s": 0.15625,
+    "submissions": 100,
+    "expected_submissions": 100,
+    "unique_idempotency_keys": 100,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 100
+    },
+    "succeeded": 100,
+    "failed": 0,
+    "unique_runs": 100,
+    "unique_run_statuses": {
+      "succeeded": 100
+    },
+    "returned_run_id_count": 100,
+    "unique_returned_run_ids": 100,
+    "side_effects": 100,
+    "total_elapsed_ms": 209.643,
+    "submit_phase_ms": 197.04,
+    "submit_returned_count": 100,
+    "submit_qps": 507.51,
+    "terminal_reached_count": 100,
+    "terminal_qps": 477.001,
+    "submit_latency_ms": {
+      "p50": 98.251,
+      "p95": 188.196,
+      "p99": 194.449,
+      "sample_count": 100
+    },
+    "terminal_latency_ms": {
+      "p50": 119.727,
+      "p95": 202.718,
+      "p99": 208.006,
+      "sample_count": 100
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 8,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 151.427,
+        "mean": 63.069
+      },
+      "rss_mb": {
+        "peak": 61.414,
+        "mean": 61.197
+      },
+      "threads": {
+        "peak": 120.0,
+        "mean": 119.875
+      }
+    }
+  },
+  {
+    "rep": 1,
+    "workers": 32,
+    "n": 100,
+    "queue_ms": {
+      "p50": 4.625,
+      "p95": 6.918,
+      "p99": 7.634,
+      "sample_count": 100
+    },
+    "cpu_s": 0.203125,
+    "submissions": 100,
+    "expected_submissions": 100,
+    "unique_idempotency_keys": 100,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 100
+    },
+    "succeeded": 100,
+    "failed": 0,
+    "unique_runs": 100,
+    "unique_run_statuses": {
+      "succeeded": 100
+    },
+    "returned_run_id_count": 100,
+    "unique_returned_run_ids": 100,
+    "side_effects": 100,
+    "total_elapsed_ms": 204.49,
+    "submit_phase_ms": 192.949,
+    "submit_returned_count": 100,
+    "submit_qps": 518.271,
+    "terminal_reached_count": 100,
+    "terminal_qps": 489.021,
+    "submit_latency_ms": {
+      "p50": 93.714,
+      "p95": 184.0,
+      "p99": 190.629,
+      "sample_count": 100
+    },
+    "terminal_latency_ms": {
+      "p50": 109.202,
+      "p95": 199.998,
+      "p99": 203.284,
+      "sample_count": 100
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 7,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 153.121,
+        "mean": 94.765
+      },
+      "rss_mb": {
+        "peak": 61.719,
+        "mean": 61.694
+      },
+      "threads": {
+        "peak": 136.0,
+        "mean": 135.857
+      }
+    }
+  },
+  {
+    "rep": 1,
+    "workers": 4,
+    "n": 200,
+    "queue_ms": {
+      "p50": 215.092,
+      "p95": 449.756,
+      "p99": 462.274,
+      "sample_count": 200
+    },
+    "cpu_s": 0.578125,
+    "submissions": 200,
+    "expected_submissions": 200,
+    "unique_idempotency_keys": 200,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 200
+    },
+    "succeeded": 200,
+    "failed": 0,
+    "unique_runs": 200,
+    "unique_run_statuses": {
+      "succeeded": 200
+    },
+    "returned_run_id_count": 200,
+    "unique_returned_run_ids": 200,
+    "side_effects": 200,
+    "total_elapsed_ms": 942.663,
+    "submit_phase_ms": 728.268,
+    "submit_returned_count": 200,
+    "submit_qps": 274.624,
+    "terminal_reached_count": 200,
+    "terminal_qps": 212.165,
+    "submit_latency_ms": {
+      "p50": 175.941,
+      "p95": 700.357,
+      "p99": 721.434,
+      "sample_count": 200
+    },
+    "terminal_latency_ms": {
+      "p50": 636.205,
+      "p95": 921.68,
+      "p99": 940.572,
+      "sample_count": 200
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 32,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 152.146,
+        "mean": 58.981
+      },
+      "rss_mb": {
+        "peak": 64.699,
+        "mean": 64.362
+      },
+      "threads": {
+        "peak": 208.0,
+        "mean": 207.969
+      }
+    }
+  },
+  {
+    "rep": 1,
+    "workers": 8,
+    "n": 200,
+    "queue_ms": {
+      "p50": 4.56,
+      "p95": 7.1,
+      "p99": 7.622,
+      "sample_count": 200
+    },
+    "cpu_s": 0.28125,
+    "submissions": 200,
+    "expected_submissions": 200,
+    "unique_idempotency_keys": 200,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 200
+    },
+    "succeeded": 200,
+    "failed": 0,
+    "unique_runs": 200,
+    "unique_run_statuses": {
+      "succeeded": 200
+    },
+    "returned_run_id_count": 200,
+    "unique_returned_run_ids": 200,
+    "side_effects": 200,
+    "total_elapsed_ms": 415.047,
+    "submit_phase_ms": 405.302,
+    "submit_returned_count": 200,
+    "submit_qps": 493.459,
+    "terminal_reached_count": 200,
+    "terminal_qps": 481.873,
+    "submit_latency_ms": {
+      "p50": 201.165,
+      "p95": 384.482,
+      "p99": 399.758,
+      "sample_count": 200
+    },
+    "terminal_latency_ms": {
+      "p50": 216.531,
+      "p95": 399.17,
+      "p99": 413.425,
+      "sample_count": 200
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 15,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 155.524,
+        "mean": 57.134
+      },
+      "rss_mb": {
+        "peak": 65.117,
+        "mean": 64.959
+      },
+      "threads": {
+        "peak": 212.0,
+        "mean": 211.933
+      }
+    }
+  },
+  {
+    "rep": 1,
+    "workers": 16,
+    "n": 200,
+    "queue_ms": {
+      "p50": 5.073,
+      "p95": 8.648,
+      "p99": 30.346,
+      "sample_count": 200
+    },
+    "cpu_s": 0.375,
+    "submissions": 200,
+    "expected_submissions": 200,
+    "unique_idempotency_keys": 200,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 200
+    },
+    "succeeded": 200,
+    "failed": 0,
+    "unique_runs": 200,
+    "unique_run_statuses": {
+      "succeeded": 200
+    },
+    "returned_run_id_count": 200,
+    "unique_returned_run_ids": 200,
+    "side_effects": 200,
+    "total_elapsed_ms": 491.502,
+    "submit_phase_ms": 478.813,
+    "submit_returned_count": 200,
+    "submit_qps": 417.7,
+    "terminal_reached_count": 200,
+    "terminal_qps": 406.916,
+    "submit_latency_ms": {
+      "p50": 255.989,
+      "p95": 452.902,
+      "p99": 473.941,
+      "sample_count": 200
+    },
+    "terminal_latency_ms": {
+      "p50": 274.345,
+      "p95": 471.892,
+      "p99": 487.843,
+      "sample_count": 200
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 17,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 149.247,
+        "mean": 75.733
+      },
+      "rss_mb": {
+        "peak": 65.43,
+        "mean": 65.28
+      },
+      "threads": {
+        "peak": 220.0,
+        "mean": 219.941
+      }
+    }
+  },
+  {
+    "rep": 1,
+    "workers": 32,
+    "n": 200,
+    "queue_ms": {
+      "p50": 5.343,
+      "p95": 8.315,
+      "p99": 9.45,
+      "sample_count": 200
+    },
+    "cpu_s": 0.359375,
+    "submissions": 200,
+    "expected_submissions": 200,
+    "unique_idempotency_keys": 200,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 200
+    },
+    "succeeded": 200,
+    "failed": 0,
+    "unique_runs": 200,
+    "unique_run_statuses": {
+      "succeeded": 200
+    },
+    "returned_run_id_count": 200,
+    "unique_returned_run_ids": 200,
+    "side_effects": 200,
+    "total_elapsed_ms": 474.261,
+    "submit_phase_ms": 462.935,
+    "submit_returned_count": 200,
+    "submit_qps": 432.026,
+    "terminal_reached_count": 200,
+    "terminal_qps": 421.708,
+    "submit_latency_ms": {
+      "p50": 228.451,
+      "p95": 434.099,
+      "p99": 456.537,
+      "sample_count": 200
+    },
+    "terminal_latency_ms": {
+      "p50": 248.009,
+      "p95": 452.572,
+      "p99": 471.169,
+      "sample_count": 200
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 17,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 103.928,
+        "mean": 68.669
+      },
+      "rss_mb": {
+        "peak": 66.426,
+        "mean": 66.17
+      },
+      "threads": {
+        "peak": 236.0,
+        "mean": 235.941
+      }
+    }
+  },
+  {
+    "rep": 1,
+    "workers": 4,
+    "n": 500,
+    "queue_ms": {
+      "p50": 453.83,
+      "p95": 604.517,
+      "p99": 610.424,
+      "sample_count": 500
+    },
+    "cpu_s": 1.984375,
+    "submissions": 500,
+    "expected_submissions": 500,
+    "unique_idempotency_keys": 500,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 500
+    },
+    "succeeded": 500,
+    "failed": 0,
+    "unique_runs": 500,
+    "unique_run_statuses": {
+      "succeeded": 500
+    },
+    "returned_run_id_count": 500,
+    "unique_returned_run_ids": 500,
+    "side_effects": 500,
+    "total_elapsed_ms": 2268.009,
+    "submit_phase_ms": 1836.419,
+    "submit_returned_count": 500,
+    "submit_qps": 272.269,
+    "terminal_reached_count": 500,
+    "terminal_qps": 220.458,
+    "submit_latency_ms": {
+      "p50": 681.918,
+      "p95": 1690.079,
+      "p99": 1805.776,
+      "sample_count": 500
+    },
+    "terminal_latency_ms": {
+      "p50": 1181.754,
+      "p95": 2207.949,
+      "p99": 2249.434,
+      "sample_count": 500
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 78,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 201.884,
+        "mean": 81.825
+      },
+      "rss_mb": {
+        "peak": 77.059,
+        "mean": 75.792
+      },
+      "threads": {
+        "peak": 508.0,
+        "mean": 500.41
+      }
+    }
+  },
+  {
+    "rep": 1,
+    "workers": 8,
+    "n": 500,
+    "queue_ms": {
+      "p50": 4.381,
+      "p95": 7.682,
+      "p99": 9.614,
+      "sample_count": 500
+    },
+    "cpu_s": 0.6875,
+    "submissions": 500,
+    "expected_submissions": 500,
+    "unique_idempotency_keys": 500,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 500
+    },
+    "succeeded": 500,
+    "failed": 0,
+    "unique_runs": 500,
+    "unique_run_statuses": {
+      "succeeded": 500
+    },
+    "returned_run_id_count": 500,
+    "unique_returned_run_ids": 500,
+    "side_effects": 500,
+    "total_elapsed_ms": 1031.284,
+    "submit_phase_ms": 1019.642,
+    "submit_returned_count": 500,
+    "submit_qps": 490.368,
+    "terminal_reached_count": 500,
+    "terminal_qps": 484.833,
+    "submit_latency_ms": {
+      "p50": 499.546,
+      "p95": 967.636,
+      "p99": 1004.549,
+      "sample_count": 500
+    },
+    "terminal_latency_ms": {
+      "p50": 518.079,
+      "p95": 981.564,
+      "p99": 1018.916,
+      "sample_count": 500
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 36,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 152.057,
+        "mean": 62.224
+      },
+      "rss_mb": {
+        "peak": 77.719,
+        "mean": 76.894
+      },
+      "threads": {
+        "peak": 512.0,
+        "mean": 505.556
+      }
+    }
+  },
+  {
+    "rep": 1,
+    "workers": 16,
+    "n": 500,
+    "queue_ms": {
+      "p50": 4.087,
+      "p95": 6.663,
+      "p99": 8.107,
+      "sample_count": 500
+    },
+    "cpu_s": 0.734375,
+    "submissions": 500,
+    "expected_submissions": 500,
+    "unique_idempotency_keys": 500,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 500
+    },
+    "succeeded": 500,
+    "failed": 0,
+    "unique_runs": 500,
+    "unique_run_statuses": {
+      "succeeded": 500
+    },
+    "returned_run_id_count": 500,
+    "unique_returned_run_ids": 500,
+    "side_effects": 500,
+    "total_elapsed_ms": 915.555,
+    "submit_phase_ms": 904.6,
+    "submit_returned_count": 500,
+    "submit_qps": 552.73,
+    "terminal_reached_count": 500,
+    "terminal_qps": 546.117,
+    "submit_latency_ms": {
+      "p50": 450.821,
+      "p95": 854.217,
+      "p99": 890.739,
+      "sample_count": 500
+    },
+    "terminal_latency_ms": {
+      "p50": 464.091,
+      "p95": 870.397,
+      "p99": 905.078,
+      "sample_count": 500
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 31,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 153.94,
+        "mean": 76.375
+      },
+      "rss_mb": {
+        "peak": 78.344,
+        "mean": 77.575
+      },
+      "threads": {
+        "peak": 520.0,
+        "mean": 516.839
+      }
+    }
+  },
+  {
+    "rep": 1,
+    "workers": 32,
+    "n": 500,
+    "queue_ms": {
+      "p50": 4.422,
+      "p95": 7.015,
+      "p99": 8.016,
+      "sample_count": 500
+    },
+    "cpu_s": 0.640625,
+    "submissions": 500,
+    "expected_submissions": 500,
+    "unique_idempotency_keys": 500,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 500
+    },
+    "succeeded": 500,
+    "failed": 0,
+    "unique_runs": 500,
+    "unique_run_statuses": {
+      "succeeded": 500
+    },
+    "returned_run_id_count": 500,
+    "unique_returned_run_ids": 500,
+    "side_effects": 500,
+    "total_elapsed_ms": 944.965,
+    "submit_phase_ms": 933.886,
+    "submit_returned_count": 500,
+    "submit_qps": 535.397,
+    "terminal_reached_count": 500,
+    "terminal_qps": 529.12,
+    "submit_latency_ms": {
+      "p50": 487.287,
+      "p95": 887.228,
+      "p99": 923.538,
+      "sample_count": 500
+    },
+    "terminal_latency_ms": {
+      "p50": 498.576,
+      "p95": 901.705,
+      "p99": 935.852,
+      "sample_count": 500
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 33,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 131.413,
+        "mean": 60.695
+      },
+      "rss_mb": {
+        "peak": 78.984,
+        "mean": 78.161
+      },
+      "threads": {
+        "peak": 536.0,
+        "mean": 529.606
+      }
+    }
+  },
+  {
+    "rep": 2,
+    "workers": 32,
+    "n": 100,
+    "queue_ms": {
+      "p50": 4.138,
+      "p95": 6.12,
+      "p99": 7.112,
+      "sample_count": 100
+    },
+    "cpu_s": 0.125,
+    "submissions": 100,
+    "expected_submissions": 100,
+    "unique_idempotency_keys": 100,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 100
+    },
+    "succeeded": 100,
+    "failed": 0,
+    "unique_runs": 100,
+    "unique_run_statuses": {
+      "succeeded": 100
+    },
+    "returned_run_id_count": 100,
+    "unique_returned_run_ids": 100,
+    "side_effects": 100,
+    "total_elapsed_ms": 179.745,
+    "submit_phase_ms": 169.4,
+    "submit_returned_count": 100,
+    "submit_qps": 590.317,
+    "terminal_reached_count": 100,
+    "terminal_qps": 556.344,
+    "submit_latency_ms": {
+      "p50": 81.752,
+      "p95": 159.771,
+      "p99": 166.847,
+      "sample_count": 100
+    },
+    "terminal_latency_ms": {
+      "p50": 98.486,
+      "p95": 174.274,
+      "p99": 179.09,
+      "sample_count": 100
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 6,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 152.816,
+        "mean": 65.878
+      },
+      "rss_mb": {
+        "peak": 66.973,
+        "mean": 66.965
+      },
+      "threads": {
+        "peak": 136.0,
+        "mean": 135.833
+      }
+    }
+  },
+  {
+    "rep": 2,
+    "workers": 16,
+    "n": 100,
+    "queue_ms": {
+      "p50": 4.052,
+      "p95": 6.206,
+      "p99": 6.562,
+      "sample_count": 100
+    },
+    "cpu_s": 0.15625,
+    "submissions": 100,
+    "expected_submissions": 100,
+    "unique_idempotency_keys": 100,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 100
+    },
+    "succeeded": 100,
+    "failed": 0,
+    "unique_runs": 100,
+    "unique_run_statuses": {
+      "succeeded": 100
+    },
+    "returned_run_id_count": 100,
+    "unique_returned_run_ids": 100,
+    "side_effects": 100,
+    "total_elapsed_ms": 179.343,
+    "submit_phase_ms": 168.749,
+    "submit_returned_count": 100,
+    "submit_qps": 592.596,
+    "terminal_reached_count": 100,
+    "terminal_qps": 557.592,
+    "submit_latency_ms": {
+      "p50": 83.69,
+      "p95": 160.303,
+      "p99": 166.981,
+      "sample_count": 100
+    },
+    "terminal_latency_ms": {
+      "p50": 96.782,
+      "p95": 173.994,
+      "p99": 175.382,
+      "sample_count": 100
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 7,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 101.025,
+        "mean": 51.956
+      },
+      "rss_mb": {
+        "peak": 66.715,
+        "mean": 66.689
+      },
+      "threads": {
+        "peak": 120.0,
+        "mean": 119.857
+      }
+    }
+  },
+  {
+    "rep": 2,
+    "workers": 8,
+    "n": 100,
+    "queue_ms": {
+      "p50": 4.535,
+      "p95": 7.774,
+      "p99": 8.721,
+      "sample_count": 100
+    },
+    "cpu_s": 0.109375,
+    "submissions": 100,
+    "expected_submissions": 100,
+    "unique_idempotency_keys": 100,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 100
+    },
+    "succeeded": 100,
+    "failed": 0,
+    "unique_runs": 100,
+    "unique_run_statuses": {
+      "succeeded": 100
+    },
+    "returned_run_id_count": 100,
+    "unique_returned_run_ids": 100,
+    "side_effects": 100,
+    "total_elapsed_ms": 186.634,
+    "submit_phase_ms": 174.734,
+    "submit_returned_count": 100,
+    "submit_qps": 572.297,
+    "terminal_reached_count": 100,
+    "terminal_qps": 535.807,
+    "submit_latency_ms": {
+      "p50": 85.816,
+      "p95": 163.219,
+      "p99": 171.935,
+      "sample_count": 100
+    },
+    "terminal_latency_ms": {
+      "p50": 99.657,
+      "p95": 179.045,
+      "p99": 185.505,
+      "sample_count": 100
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 7,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 101.667,
+        "mean": 51.185
+      },
+      "rss_mb": {
+        "peak": 66.527,
+        "mean": 66.521
+      },
+      "threads": {
+        "peak": 112.0,
+        "mean": 111.857
+      }
+    }
+  },
+  {
+    "rep": 2,
+    "workers": 4,
+    "n": 100,
+    "queue_ms": {
+      "p50": 85.165,
+      "p95": 105.659,
+      "p99": 107.191,
+      "sample_count": 100
+    },
+    "cpu_s": 0.234375,
+    "submissions": 100,
+    "expected_submissions": 100,
+    "unique_idempotency_keys": 100,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 100
+    },
+    "succeeded": 100,
+    "failed": 0,
+    "unique_runs": 100,
+    "unique_run_statuses": {
+      "succeeded": 100
+    },
+    "returned_run_id_count": 100,
+    "unique_returned_run_ids": 100,
+    "side_effects": 100,
+    "total_elapsed_ms": 258.582,
+    "submit_phase_ms": 145.623,
+    "submit_returned_count": 100,
+    "submit_qps": 686.704,
+    "terminal_reached_count": 100,
+    "terminal_qps": 386.725,
+    "submit_latency_ms": {
+      "p50": 61.592,
+      "p95": 135.596,
+      "p99": 143.19,
+      "sample_count": 100
+    },
+    "terminal_latency_ms": {
+      "p50": 153.146,
+      "p95": 248.492,
+      "p99": 257.769,
+      "sample_count": 100
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 9,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 193.825,
+        "mean": 92.535
+      },
+      "rss_mb": {
+        "peak": 66.621,
+        "mean": 66.535
+      },
+      "threads": {
+        "peak": 108.0,
+        "mean": 107.889
+      }
+    }
+  },
+  {
+    "rep": 2,
+    "workers": 32,
+    "n": 200,
+    "queue_ms": {
+      "p50": 4.022,
+      "p95": 6.137,
+      "p99": 8.187,
+      "sample_count": 200
+    },
+    "cpu_s": 0.1875,
+    "submissions": 200,
+    "expected_submissions": 200,
+    "unique_idempotency_keys": 200,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 200
+    },
+    "succeeded": 200,
+    "failed": 0,
+    "unique_runs": 200,
+    "unique_run_statuses": {
+      "succeeded": 200
+    },
+    "returned_run_id_count": 200,
+    "unique_returned_run_ids": 200,
+    "side_effects": 200,
+    "total_elapsed_ms": 355.51,
+    "submit_phase_ms": 345.077,
+    "submit_returned_count": 200,
+    "submit_qps": 579.581,
+    "terminal_reached_count": 200,
+    "terminal_qps": 562.572,
+    "submit_latency_ms": {
+      "p50": 170.211,
+      "p95": 324.126,
+      "p99": 341.053,
+      "sample_count": 200
+    },
+    "terminal_latency_ms": {
+      "p50": 182.819,
+      "p95": 339.379,
+      "p99": 352.703,
+      "sample_count": 200
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 13,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 190.171,
+        "mean": 57.596
+      },
+      "rss_mb": {
+        "peak": 69.812,
+        "mean": 69.754
+      },
+      "threads": {
+        "peak": 236.0,
+        "mean": 235.923
+      }
+    }
+  },
+  {
+    "rep": 2,
+    "workers": 16,
+    "n": 200,
+    "queue_ms": {
+      "p50": 4.044,
+      "p95": 6.614,
+      "p99": 7.302,
+      "sample_count": 200
+    },
+    "cpu_s": 0.265625,
+    "submissions": 200,
+    "expected_submissions": 200,
+    "unique_idempotency_keys": 200,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 200
+    },
+    "succeeded": 200,
+    "failed": 0,
+    "unique_runs": 200,
+    "unique_run_statuses": {
+      "succeeded": 200
+    },
+    "returned_run_id_count": 200,
+    "unique_returned_run_ids": 200,
+    "side_effects": 200,
+    "total_elapsed_ms": 359.418,
+    "submit_phase_ms": 347.988,
+    "submit_returned_count": 200,
+    "submit_qps": 574.733,
+    "terminal_reached_count": 200,
+    "terminal_qps": 556.456,
+    "submit_latency_ms": {
+      "p50": 172.522,
+      "p95": 330.492,
+      "p99": 344.152,
+      "sample_count": 200
+    },
+    "terminal_latency_ms": {
+      "p50": 190.945,
+      "p95": 348.163,
+      "p99": 357.247,
+      "sample_count": 200
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 13,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 102.046,
+        "mean": 54.845
+      },
+      "rss_mb": {
+        "peak": 69.273,
+        "mean": 69.179
+      },
+      "threads": {
+        "peak": 220.0,
+        "mean": 219.923
+      }
+    }
+  },
+  {
+    "rep": 2,
+    "workers": 8,
+    "n": 200,
+    "queue_ms": {
+      "p50": 3.557,
+      "p95": 6.568,
+      "p99": 7.19,
+      "sample_count": 200
+    },
+    "cpu_s": 0.203125,
+    "submissions": 200,
+    "expected_submissions": 200,
+    "unique_idempotency_keys": 200,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 200
+    },
+    "succeeded": 200,
+    "failed": 0,
+    "unique_runs": 200,
+    "unique_run_statuses": {
+      "succeeded": 200
+    },
+    "returned_run_id_count": 200,
+    "unique_returned_run_ids": 200,
+    "side_effects": 200,
+    "total_elapsed_ms": 361.161,
+    "submit_phase_ms": 350.232,
+    "submit_returned_count": 200,
+    "submit_qps": 571.05,
+    "terminal_reached_count": 200,
+    "terminal_qps": 553.77,
+    "submit_latency_ms": {
+      "p50": 171.551,
+      "p95": 330.27,
+      "p99": 345.845,
+      "sample_count": 200
+    },
+    "terminal_latency_ms": {
+      "p50": 185.044,
+      "p95": 344.941,
+      "p99": 356.194,
+      "sample_count": 200
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 13,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 139.407,
+        "mean": 57.957
+      },
+      "rss_mb": {
+        "peak": 69.23,
+        "mean": 69.053
+      },
+      "threads": {
+        "peak": 212.0,
+        "mean": 211.923
+      }
+    }
+  },
+  {
+    "rep": 2,
+    "workers": 4,
+    "n": 200,
+    "queue_ms": {
+      "p50": 180.224,
+      "p95": 232.62,
+      "p99": 233.561,
+      "sample_count": 200
+    },
+    "cpu_s": 0.5,
+    "submissions": 200,
+    "expected_submissions": 200,
+    "unique_idempotency_keys": 200,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 200
+    },
+    "succeeded": 200,
+    "failed": 0,
+    "unique_runs": 200,
+    "unique_run_statuses": {
+      "succeeded": 200
+    },
+    "returned_run_id_count": 200,
+    "unique_returned_run_ids": 200,
+    "side_effects": 200,
+    "total_elapsed_ms": 613.186,
+    "submit_phase_ms": 402.515,
+    "submit_returned_count": 200,
+    "submit_qps": 496.875,
+    "terminal_reached_count": 200,
+    "terminal_qps": 326.165,
+    "submit_latency_ms": {
+      "p50": 158.274,
+      "p95": 369.838,
+      "p99": 395.831,
+      "sample_count": 200
+    },
+    "terminal_latency_ms": {
+      "p50": 348.814,
+      "p95": 595.745,
+      "p99": 607.759,
+      "sample_count": 200
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 21,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 202.014,
+        "mean": 77.95
+      },
+      "rss_mb": {
+        "peak": 69.238,
+        "mean": 69.015
+      },
+      "threads": {
+        "peak": 208.0,
+        "mean": 207.952
+      }
+    }
+  },
+  {
+    "rep": 2,
+    "workers": 32,
+    "n": 500,
+    "queue_ms": {
+      "p50": 4.288,
+      "p95": 6.668,
+      "p99": 8.085,
+      "sample_count": 500
+    },
+    "cpu_s": 0.65625,
+    "submissions": 500,
+    "expected_submissions": 500,
+    "unique_idempotency_keys": 500,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 500
+    },
+    "succeeded": 500,
+    "failed": 0,
+    "unique_runs": 500,
+    "unique_run_statuses": {
+      "succeeded": 500
+    },
+    "returned_run_id_count": 500,
+    "unique_returned_run_ids": 500,
+    "side_effects": 500,
+    "total_elapsed_ms": 903.018,
+    "submit_phase_ms": 894.156,
+    "submit_returned_count": 500,
+    "submit_qps": 559.187,
+    "terminal_reached_count": 500,
+    "terminal_qps": 553.699,
+    "submit_latency_ms": {
+      "p50": 437.396,
+      "p95": 848.068,
+      "p99": 880.642,
+      "sample_count": 500
+    },
+    "terminal_latency_ms": {
+      "p50": 454.771,
+      "p95": 860.931,
+      "p99": 895.268,
+      "sample_count": 500
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 31,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 103.046,
+        "mean": 66.408
+      },
+      "rss_mb": {
+        "peak": 80.199,
+        "mean": 79.508
+      },
+      "threads": {
+        "peak": 536.0,
+        "mean": 532.032
+      }
+    }
+  },
+  {
+    "rep": 2,
+    "workers": 16,
+    "n": 500,
+    "queue_ms": {
+      "p50": 4.031,
+      "p95": 7.132,
+      "p99": 10.347,
+      "sample_count": 500
+    },
+    "cpu_s": 0.75,
+    "submissions": 500,
+    "expected_submissions": 500,
+    "unique_idempotency_keys": 500,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 500
+    },
+    "succeeded": 500,
+    "failed": 0,
+    "unique_runs": 500,
+    "unique_run_statuses": {
+      "succeeded": 500
+    },
+    "returned_run_id_count": 500,
+    "unique_returned_run_ids": 500,
+    "side_effects": 500,
+    "total_elapsed_ms": 957.81,
+    "submit_phase_ms": 946.98,
+    "submit_returned_count": 500,
+    "submit_qps": 527.994,
+    "terminal_reached_count": 500,
+    "terminal_qps": 522.024,
+    "submit_latency_ms": {
+      "p50": 437.556,
+      "p95": 896.636,
+      "p99": 936.781,
+      "sample_count": 500
+    },
+    "terminal_latency_ms": {
+      "p50": 451.226,
+      "p95": 911.236,
+      "p99": 948.733,
+      "sample_count": 500
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 34,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 147.609,
+        "mean": 70.327
+      },
+      "rss_mb": {
+        "peak": 79.812,
+        "mean": 79.073
+      },
+      "threads": {
+        "peak": 520.0,
+        "mean": 512.353
+      }
+    }
+  },
+  {
+    "rep": 2,
+    "workers": 8,
+    "n": 500,
+    "queue_ms": {
+      "p50": 3.649,
+      "p95": 6.737,
+      "p99": 9.085,
+      "sample_count": 500
+    },
+    "cpu_s": 0.78125,
+    "submissions": 500,
+    "expected_submissions": 500,
+    "unique_idempotency_keys": 500,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 500
+    },
+    "succeeded": 500,
+    "failed": 0,
+    "unique_runs": 500,
+    "unique_run_statuses": {
+      "succeeded": 500
+    },
+    "returned_run_id_count": 500,
+    "unique_returned_run_ids": 500,
+    "side_effects": 500,
+    "total_elapsed_ms": 905.043,
+    "submit_phase_ms": 895.125,
+    "submit_returned_count": 500,
+    "submit_qps": 558.581,
+    "terminal_reached_count": 500,
+    "terminal_qps": 552.46,
+    "submit_latency_ms": {
+      "p50": 432.879,
+      "p95": 845.822,
+      "p99": 881.722,
+      "sample_count": 500
+    },
+    "terminal_latency_ms": {
+      "p50": 445.811,
+      "p95": 857.535,
+      "p99": 894.487,
+      "sample_count": 500
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 31,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 226.022,
+        "mean": 80.916
+      },
+      "rss_mb": {
+        "peak": 80.129,
+        "mean": 79.372
+      },
+      "threads": {
+        "peak": 512.0,
+        "mean": 504.097
+      }
+    }
+  },
+  {
+    "rep": 2,
+    "workers": 4,
+    "n": 500,
+    "queue_ms": {
+      "p50": 498.435,
+      "p95": 702.447,
+      "p99": 705.955,
+      "sample_count": 500
+    },
+    "cpu_s": 2.0,
+    "submissions": 500,
+    "expected_submissions": 500,
+    "unique_idempotency_keys": 500,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 500
+    },
+    "succeeded": 500,
+    "failed": 0,
+    "unique_runs": 500,
+    "unique_run_statuses": {
+      "succeeded": 500
+    },
+    "returned_run_id_count": 500,
+    "unique_returned_run_ids": 500,
+    "side_effects": 500,
+    "total_elapsed_ms": 2080.696,
+    "submit_phase_ms": 1542.961,
+    "submit_returned_count": 500,
+    "submit_qps": 324.052,
+    "terminal_reached_count": 500,
+    "terminal_qps": 240.304,
+    "submit_latency_ms": {
+      "p50": 544.519,
+      "p95": 1419.869,
+      "p99": 1514.963,
+      "sample_count": 500
+    },
+    "terminal_latency_ms": {
+      "p50": 1058.288,
+      "p95": 2023.686,
+      "p99": 2066.36,
+      "sample_count": 500
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 69,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 353.794,
+        "mean": 92.631
+      },
+      "rss_mb": {
+        "peak": 80.102,
+        "mean": 79.387
+      },
+      "threads": {
+        "peak": 508.0,
+        "mean": 505.826
+      }
+    }
+  },
+  {
+    "rep": 3,
+    "workers": 16,
+    "n": 100,
+    "queue_ms": {
+      "p50": 4.027,
+      "p95": 6.781,
+      "p99": 7.077,
+      "sample_count": 100
+    },
+    "cpu_s": 0.15625,
+    "submissions": 100,
+    "expected_submissions": 100,
+    "unique_idempotency_keys": 100,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 100
+    },
+    "succeeded": 100,
+    "failed": 0,
+    "unique_runs": 100,
+    "unique_run_statuses": {
+      "succeeded": 100
+    },
+    "returned_run_id_count": 100,
+    "unique_returned_run_ids": 100,
+    "side_effects": 100,
+    "total_elapsed_ms": 183.734,
+    "submit_phase_ms": 172.763,
+    "submit_returned_count": 100,
+    "submit_qps": 578.828,
+    "terminal_reached_count": 100,
+    "terminal_qps": 544.266,
+    "submit_latency_ms": {
+      "p50": 83.885,
+      "p95": 164.123,
+      "p99": 170.565,
+      "sample_count": 100
+    },
+    "terminal_latency_ms": {
+      "p50": 98.576,
+      "p95": 176.875,
+      "p99": 179.937,
+      "sample_count": 100
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 7,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 152.264,
+        "mean": 72.429
+      },
+      "rss_mb": {
+        "peak": 68.617,
+        "mean": 68.592
+      },
+      "threads": {
+        "peak": 120.0,
+        "mean": 119.857
+      }
+    }
+  },
+  {
+    "rep": 3,
+    "workers": 4,
+    "n": 100,
+    "queue_ms": {
+      "p50": 81.758,
+      "p95": 97.293,
+      "p99": 98.482,
+      "sample_count": 100
+    },
+    "cpu_s": 0.234375,
+    "submissions": 100,
+    "expected_submissions": 100,
+    "unique_idempotency_keys": 100,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 100
+    },
+    "succeeded": 100,
+    "failed": 0,
+    "unique_runs": 100,
+    "unique_run_statuses": {
+      "succeeded": 100
+    },
+    "returned_run_id_count": 100,
+    "unique_returned_run_ids": 100,
+    "side_effects": 100,
+    "total_elapsed_ms": 260.128,
+    "submit_phase_ms": 153.187,
+    "submit_returned_count": 100,
+    "submit_qps": 652.795,
+    "terminal_reached_count": 100,
+    "terminal_qps": 384.425,
+    "submit_latency_ms": {
+      "p50": 60.43,
+      "p95": 143.098,
+      "p99": 151.054,
+      "sample_count": 100
+    },
+    "terminal_latency_ms": {
+      "p50": 151.603,
+      "p95": 244.276,
+      "p99": 252.186,
+      "sample_count": 100
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 9,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 103.224,
+        "mean": 76.297
+      },
+      "rss_mb": {
+        "peak": 67.77,
+        "mean": 67.747
+      },
+      "threads": {
+        "peak": 108.0,
+        "mean": 107.889
+      }
+    }
+  },
+  {
+    "rep": 3,
+    "workers": 32,
+    "n": 100,
+    "queue_ms": {
+      "p50": 4.039,
+      "p95": 6.655,
+      "p99": 9.411,
+      "sample_count": 100
+    },
+    "cpu_s": 0.125,
+    "submissions": 100,
+    "expected_submissions": 100,
+    "unique_idempotency_keys": 100,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 100
+    },
+    "succeeded": 100,
+    "failed": 0,
+    "unique_runs": 100,
+    "unique_run_statuses": {
+      "succeeded": 100
+    },
+    "returned_run_id_count": 100,
+    "unique_returned_run_ids": 100,
+    "side_effects": 100,
+    "total_elapsed_ms": 184.915,
+    "submit_phase_ms": 174.019,
+    "submit_returned_count": 100,
+    "submit_qps": 574.65,
+    "terminal_reached_count": 100,
+    "terminal_qps": 540.789,
+    "submit_latency_ms": {
+      "p50": 84.07,
+      "p95": 164.964,
+      "p99": 170.282,
+      "sample_count": 100
+    },
+    "terminal_latency_ms": {
+      "p50": 97.48,
+      "p95": 177.401,
+      "p99": 183.759,
+      "sample_count": 100
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 7,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 102.272,
+        "mean": 56.636
+      },
+      "rss_mb": {
+        "peak": 68.996,
+        "mean": 68.993
+      },
+      "threads": {
+        "peak": 136.0,
+        "mean": 135.857
+      }
+    }
+  },
+  {
+    "rep": 3,
+    "workers": 8,
+    "n": 100,
+    "queue_ms": {
+      "p50": 3.546,
+      "p95": 6.074,
+      "p99": 6.22,
+      "sample_count": 100
+    },
+    "cpu_s": 0.125,
+    "submissions": 100,
+    "expected_submissions": 100,
+    "unique_idempotency_keys": 100,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 100
+    },
+    "succeeded": 100,
+    "failed": 0,
+    "unique_runs": 100,
+    "unique_run_statuses": {
+      "succeeded": 100
+    },
+    "returned_run_id_count": 100,
+    "unique_returned_run_ids": 100,
+    "side_effects": 100,
+    "total_elapsed_ms": 176.608,
+    "submit_phase_ms": 165.788,
+    "submit_returned_count": 100,
+    "submit_qps": 603.179,
+    "terminal_reached_count": 100,
+    "terminal_qps": 566.224,
+    "submit_latency_ms": {
+      "p50": 82.289,
+      "p95": 156.647,
+      "p99": 163.731,
+      "sample_count": 100
+    },
+    "terminal_latency_ms": {
+      "p50": 98.693,
+      "p95": 169.253,
+      "p99": 174.901,
+      "sample_count": 100
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 7,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 133.858,
+        "mean": 62.392
+      },
+      "rss_mb": {
+        "peak": 68.504,
+        "mean": 68.501
+      },
+      "threads": {
+        "peak": 112.0,
+        "mean": 111.857
+      }
+    }
+  },
+  {
+    "rep": 3,
+    "workers": 16,
+    "n": 200,
+    "queue_ms": {
+      "p50": 4.059,
+      "p95": 6.126,
+      "p99": 7.121,
+      "sample_count": 200
+    },
+    "cpu_s": 0.265625,
+    "submissions": 200,
+    "expected_submissions": 200,
+    "unique_idempotency_keys": 200,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 200
+    },
+    "succeeded": 200,
+    "failed": 0,
+    "unique_runs": 200,
+    "unique_run_statuses": {
+      "succeeded": 200
+    },
+    "returned_run_id_count": 200,
+    "unique_returned_run_ids": 200,
+    "side_effects": 200,
+    "total_elapsed_ms": 359.391,
+    "submit_phase_ms": 348.273,
+    "submit_returned_count": 200,
+    "submit_qps": 574.263,
+    "terminal_reached_count": 200,
+    "terminal_qps": 556.497,
+    "submit_latency_ms": {
+      "p50": 172.892,
+      "p95": 328.666,
+      "p99": 343.821,
+      "sample_count": 200
+    },
+    "terminal_latency_ms": {
+      "p50": 189.635,
+      "p95": 343.989,
+      "p99": 357.149,
+      "sample_count": 200
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 13,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 103.567,
+        "mean": 68.029
+      },
+      "rss_mb": {
+        "peak": 71.578,
+        "mean": 71.413
+      },
+      "threads": {
+        "peak": 220.0,
+        "mean": 219.923
+      }
+    }
+  },
+  {
+    "rep": 3,
+    "workers": 4,
+    "n": 200,
+    "queue_ms": {
+      "p50": 182.212,
+      "p95": 237.419,
+      "p99": 238.892,
+      "sample_count": 200
+    },
+    "cpu_s": 0.390625,
+    "submissions": 200,
+    "expected_submissions": 200,
+    "unique_idempotency_keys": 200,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 200
+    },
+    "succeeded": 200,
+    "failed": 0,
+    "unique_runs": 200,
+    "unique_run_statuses": {
+      "succeeded": 200
+    },
+    "returned_run_id_count": 200,
+    "unique_returned_run_ids": 200,
+    "side_effects": 200,
+    "total_elapsed_ms": 616.919,
+    "submit_phase_ms": 432.68,
+    "submit_returned_count": 200,
+    "submit_qps": 462.236,
+    "terminal_reached_count": 200,
+    "terminal_qps": 324.192,
+    "submit_latency_ms": {
+      "p50": 158.091,
+      "p95": 404.086,
+      "p99": 427.074,
+      "sample_count": 200
+    },
+    "terminal_latency_ms": {
+      "p50": 355.694,
+      "p95": 599.481,
+      "p99": 614.614,
+      "sample_count": 200
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 22,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 125.553,
+        "mean": 58.675
+      },
+      "rss_mb": {
+        "peak": 71.035,
+        "mean": 70.833
+      },
+      "threads": {
+        "peak": 208.0,
+        "mean": 205.455
+      }
+    }
+  },
+  {
+    "rep": 3,
+    "workers": 32,
+    "n": 200,
+    "queue_ms": {
+      "p50": 4.023,
+      "p95": 6.282,
+      "p99": 7.345,
+      "sample_count": 200
+    },
+    "cpu_s": 0.25,
+    "submissions": 200,
+    "expected_submissions": 200,
+    "unique_idempotency_keys": 200,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 200
+    },
+    "succeeded": 200,
+    "failed": 0,
+    "unique_runs": 200,
+    "unique_run_statuses": {
+      "succeeded": 200
+    },
+    "returned_run_id_count": 200,
+    "unique_returned_run_ids": 200,
+    "side_effects": 200,
+    "total_elapsed_ms": 356.81,
+    "submit_phase_ms": 347.771,
+    "submit_returned_count": 200,
+    "submit_qps": 575.092,
+    "terminal_reached_count": 200,
+    "terminal_qps": 560.523,
+    "submit_latency_ms": {
+      "p50": 170.153,
+      "p95": 329.331,
+      "p99": 343.282,
+      "sample_count": 200
+    },
+    "terminal_latency_ms": {
+      "p50": 186.149,
+      "p95": 341.255,
+      "p99": 355.522,
+      "sample_count": 200
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 13,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 201.253,
+        "mean": 52.292
+      },
+      "rss_mb": {
+        "peak": 72.102,
+        "mean": 72.072
+      },
+      "threads": {
+        "peak": 236.0,
+        "mean": 235.923
+      }
+    }
+  },
+  {
+    "rep": 3,
+    "workers": 8,
+    "n": 200,
+    "queue_ms": {
+      "p50": 3.546,
+      "p95": 6.146,
+      "p99": 7.145,
+      "sample_count": 200
+    },
+    "cpu_s": 0.25,
+    "submissions": 200,
+    "expected_submissions": 200,
+    "unique_idempotency_keys": 200,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 200
+    },
+    "succeeded": 200,
+    "failed": 0,
+    "unique_runs": 200,
+    "unique_run_statuses": {
+      "succeeded": 200
+    },
+    "returned_run_id_count": 200,
+    "unique_returned_run_ids": 200,
+    "side_effects": 200,
+    "total_elapsed_ms": 360.431,
+    "submit_phase_ms": 351.063,
+    "submit_returned_count": 200,
+    "submit_qps": 569.698,
+    "terminal_reached_count": 200,
+    "terminal_qps": 554.892,
+    "submit_latency_ms": {
+      "p50": 170.528,
+      "p95": 330.449,
+      "p99": 346.777,
+      "sample_count": 200
+    },
+    "terminal_latency_ms": {
+      "p50": 184.182,
+      "p95": 346.925,
+      "p99": 358.067,
+      "sample_count": 200
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 13,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 128.998,
+        "mean": 56.262
+      },
+      "rss_mb": {
+        "peak": 71.062,
+        "mean": 71.006
+      },
+      "threads": {
+        "peak": 212.0,
+        "mean": 211.923
+      }
+    }
+  },
+  {
+    "rep": 3,
+    "workers": 16,
+    "n": 500,
+    "queue_ms": {
+      "p50": 4.042,
+      "p95": 6.614,
+      "p99": 8.091,
+      "sample_count": 500
+    },
+    "cpu_s": 0.8125,
+    "submissions": 500,
+    "expected_submissions": 500,
+    "unique_idempotency_keys": 500,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 500
+    },
+    "succeeded": 500,
+    "failed": 0,
+    "unique_runs": 500,
+    "unique_run_statuses": {
+      "succeeded": 500
+    },
+    "returned_run_id_count": 500,
+    "unique_returned_run_ids": 500,
+    "side_effects": 500,
+    "total_elapsed_ms": 917.45,
+    "submit_phase_ms": 906.145,
+    "submit_returned_count": 500,
+    "submit_qps": 551.788,
+    "terminal_reached_count": 500,
+    "terminal_qps": 544.989,
+    "submit_latency_ms": {
+      "p50": 440.166,
+      "p95": 855.074,
+      "p99": 892.176,
+      "sample_count": 500
+    },
+    "terminal_latency_ms": {
+      "p50": 453.184,
+      "p95": 868.575,
+      "p99": 907.751,
+      "sample_count": 500
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 32,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 198.703,
+        "mean": 82.749
+      },
+      "rss_mb": {
+        "peak": 81.68,
+        "mean": 80.8
+      },
+      "threads": {
+        "peak": 520.0,
+        "mean": 513.625
+      }
+    }
+  },
+  {
+    "rep": 3,
+    "workers": 4,
+    "n": 500,
+    "queue_ms": {
+      "p50": 471.621,
+      "p95": 632.725,
+      "p99": 645.997,
+      "sample_count": 500
+    },
+    "cpu_s": 2.1875,
+    "submissions": 500,
+    "expected_submissions": 500,
+    "unique_idempotency_keys": 500,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 500
+    },
+    "succeeded": 500,
+    "failed": 0,
+    "unique_runs": 500,
+    "unique_run_statuses": {
+      "succeeded": 500
+    },
+    "returned_run_id_count": 500,
+    "unique_returned_run_ids": 500,
+    "side_effects": 500,
+    "total_elapsed_ms": 2169.631,
+    "submit_phase_ms": 1711.548,
+    "submit_returned_count": 500,
+    "submit_qps": 292.133,
+    "terminal_reached_count": 500,
+    "terminal_qps": 230.454,
+    "submit_latency_ms": {
+      "p50": 580.024,
+      "p95": 1592.669,
+      "p99": 1685.376,
+      "sample_count": 500
+    },
+    "terminal_latency_ms": {
+      "p50": 1083.35,
+      "p95": 2109.536,
+      "p99": 2157.451,
+      "sample_count": 500
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 72,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 403.338,
+        "mean": 97.206
+      },
+      "rss_mb": {
+        "peak": 81.797,
+        "mean": 81.24
+      },
+      "threads": {
+        "peak": 508.0,
+        "mean": 505.153
+      }
+    }
+  },
+  {
+    "rep": 3,
+    "workers": 32,
+    "n": 500,
+    "queue_ms": {
+      "p50": 4.553,
+      "p95": 6.63,
+      "p99": 8.646,
+      "sample_count": 500
+    },
+    "cpu_s": 0.71875,
+    "submissions": 500,
+    "expected_submissions": 500,
+    "unique_idempotency_keys": 500,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 500
+    },
+    "succeeded": 500,
+    "failed": 0,
+    "unique_runs": 500,
+    "unique_run_statuses": {
+      "succeeded": 500
+    },
+    "returned_run_id_count": 500,
+    "unique_returned_run_ids": 500,
+    "side_effects": 500,
+    "total_elapsed_ms": 939.09,
+    "submit_phase_ms": 926.476,
+    "submit_returned_count": 500,
+    "submit_qps": 539.68,
+    "terminal_reached_count": 500,
+    "terminal_qps": 532.431,
+    "submit_latency_ms": {
+      "p50": 453.775,
+      "p95": 868.506,
+      "p99": 909.441,
+      "sample_count": 500
+    },
+    "terminal_latency_ms": {
+      "p50": 468.849,
+      "p95": 884.158,
+      "p99": 927.277,
+      "sample_count": 500
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 33,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 135.885,
+        "mean": 69.392
+      },
+      "rss_mb": {
+        "peak": 82.992,
+        "mean": 82.233
+      },
+      "threads": {
+        "peak": 536.0,
+        "mean": 528.788
+      }
+    }
+  },
+  {
+    "rep": 3,
+    "workers": 8,
+    "n": 500,
+    "queue_ms": {
+      "p50": 4.111,
+      "p95": 6.662,
+      "p99": 8.225,
+      "sample_count": 500
+    },
+    "cpu_s": 0.78125,
+    "submissions": 500,
+    "expected_submissions": 500,
+    "unique_idempotency_keys": 500,
+    "errors": 0,
+    "error_rate": 0.0,
+    "error_types": {},
+    "error_samples": [],
+    "statuses": {
+      "succeeded": 500
+    },
+    "succeeded": 500,
+    "failed": 0,
+    "unique_runs": 500,
+    "unique_run_statuses": {
+      "succeeded": 500
+    },
+    "returned_run_id_count": 500,
+    "unique_returned_run_ids": 500,
+    "side_effects": 500,
+    "total_elapsed_ms": 974.855,
+    "submit_phase_ms": 963.563,
+    "submit_returned_count": 500,
+    "submit_qps": 518.907,
+    "terminal_reached_count": 500,
+    "terminal_qps": 512.897,
+    "submit_latency_ms": {
+      "p50": 492.716,
+      "p95": 911.885,
+      "p99": 949.584,
+      "sample_count": 500
+    },
+    "terminal_latency_ms": {
+      "p50": 505.471,
+      "p95": 931.558,
+      "p99": 963.22,
+      "sample_count": 500
+    },
+    "resources": {
+      "sampling_interval_ms": 20.0,
+      "sampling_note": "Background thread samples every interval, plus one final sample after the batch finishes and before worker-pool shutdown; window starts just before worker-pool creation.",
+      "sample_count": 33,
+      "cpu_method": "time.process_time_delta",
+      "cpu_note": "psutil unavailable: CPU percent estimated as (process_time delta / perf_counter wall delta) * 100 for each sampling interval; 100 = one fully used logical core and values may exceed 100 with multiple busy threads on multi-core.",
+      "rss_method": "windows_GetProcessMemoryInfo_WorkingSetSize",
+      "rss_note": "psutil unavailable: RSS in MB from Windows GetProcessMemoryInfo WorkingSetSize via ctypes.",
+      "thread_note": "threading.active_count() samples; proxy for concurrent connections/worker threads. The service layer has no real network connections.",
+      "cpu_percent": {
+        "peak": 154.941,
+        "mean": 76.362
+      },
+      "rss_mb": {
+        "peak": 82.375,
+        "mean": 81.995
+      },
+      "threads": {
+        "peak": 512.0,
+        "mean": 509.061
+      }
+    }
+  }
+]

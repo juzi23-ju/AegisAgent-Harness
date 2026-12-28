@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "Demo1": {
+      "command": "python",
+      "args": [
+        "mcp/mcpServers/mcpServer_demo_stdio.py"
+      ],
+      "disabled": true
+    },
+    "example-sse": {
+      "url": "http://localhost:8000/sse",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "disabled": true
+    }
+  }
+}

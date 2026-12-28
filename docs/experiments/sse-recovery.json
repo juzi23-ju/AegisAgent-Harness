@@ -1,0 +1,436 @@
+{
+  "experiment": "exp66-sse-recovery-ablation",
+  "title": "#66 D2 SSE disconnect/resume controlled ablation baseline",
+  "level": "Real FastAPI app + temporary SQLite durable event store, streamed via Starlette TestClient (ASGI); gated fake runner; no real TCP socket, no network/model calls.",
+  "baseline_note": "Ablation/control baseline only. This is NOT a measurement of a historical version and NOT a measurement of loss in a non-durable pub/sub system.",
+  "semantics": {
+    "A": "Reconnect with neither Last-Event-ID nor after; server cursor defaults to 0 and replays from the retention window start.",
+    "B": "Reconnect with Last-Event-ID equal to the last seq received before disconnect; server resumes after that cursor."
+  },
+  "definitions": {
+    "breakpoint": "Number of custom.tick events received by client 1 before disconnect; converted to the corresponding last received seq.",
+    "received_before_disconnect": "Event frames received by client 1 before its stream was closed.",
+    "gap_events_produced": "custom.tick events appended while the client was disconnected.",
+    "received_after_reconnect": "Event frames received on the reconnect stream (including duplicates for A).",
+    "gap_events_recovered": "Distinct disconnect-period events received on reconnect (补发数).",
+    "lost": "Seqs in 1..total_events never received across both connections.",
+    "duplicates": "Occurrences of a seq already received earlier (across both connections).",
+    "out_of_order": "Adjacent pairs with seq <= previous seq in the combined reception order of client 1 followed by the reconnect client.",
+    "complete": "Received seq set equals 1..total_events.",
+    "first_replay_ms": "Milliseconds from reconnect initiation until the first event with seq > breakpoint_last_seq is received (first replayed/missed event).",
+    "stream_end_ms": "Milliseconds from reconnect initiation until the reconnect SSE stream ends."
+  },
+  "parameters": {
+    "tick_total": 60,
+    "breakpoints": [
+      10,
+      25,
+      40
+    ],
+    "rounds_per_breakpoint": 3,
+    "disconnect_ticks": 10,
+    "event_buffer_size": 1000,
+    "poll_interval": 0.01,
+    "heartbeat_interval": 30.0,
+    "tick_event_type": "custom.tick",
+    "cases_per_group": 9
+  },
+  "records": [
+    {
+      "group": "A",
+      "breakpoint": 10,
+      "breakpoint_last_seq": 12,
+      "round": 1,
+      "total_events": 63,
+      "received_before_disconnect": 12,
+      "gap_events_produced": 10,
+      "received_after_reconnect": 63,
+      "gap_events_recovered": 10,
+      "lost": 0,
+      "duplicates": 12,
+      "out_of_order": 1,
+      "complete": true,
+      "first_replay_ms": 26.25,
+      "stream_end_ms": 130.65
+    },
+    {
+      "group": "B",
+      "breakpoint": 10,
+      "breakpoint_last_seq": 12,
+      "round": 1,
+      "total_events": 63,
+      "received_before_disconnect": 12,
+      "gap_events_produced": 10,
+      "received_after_reconnect": 51,
+      "gap_events_recovered": 10,
+      "lost": 0,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "complete": true,
+      "first_replay_ms": 8.599,
+      "stream_end_ms": 88.457
+    },
+    {
+      "group": "A",
+      "breakpoint": 10,
+      "breakpoint_last_seq": 12,
+      "round": 2,
+      "total_events": 63,
+      "received_before_disconnect": 12,
+      "gap_events_produced": 10,
+      "received_after_reconnect": 63,
+      "gap_events_recovered": 10,
+      "lost": 0,
+      "duplicates": 12,
+      "out_of_order": 1,
+      "complete": true,
+      "first_replay_ms": 11.193,
+      "stream_end_ms": 49.556
+    },
+    {
+      "group": "B",
+      "breakpoint": 10,
+      "breakpoint_last_seq": 12,
+      "round": 2,
+      "total_events": 63,
+      "received_before_disconnect": 12,
+      "gap_events_produced": 10,
+      "received_after_reconnect": 51,
+      "gap_events_recovered": 10,
+      "lost": 0,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "complete": true,
+      "first_replay_ms": 9.437,
+      "stream_end_ms": 90.025
+    },
+    {
+      "group": "A",
+      "breakpoint": 10,
+      "breakpoint_last_seq": 12,
+      "round": 3,
+      "total_events": 63,
+      "received_before_disconnect": 12,
+      "gap_events_produced": 10,
+      "received_after_reconnect": 63,
+      "gap_events_recovered": 10,
+      "lost": 0,
+      "duplicates": 12,
+      "out_of_order": 1,
+      "complete": true,
+      "first_replay_ms": 21.205,
+      "stream_end_ms": 88.872
+    },
+    {
+      "group": "B",
+      "breakpoint": 10,
+      "breakpoint_last_seq": 12,
+      "round": 3,
+      "total_events": 63,
+      "received_before_disconnect": 12,
+      "gap_events_produced": 10,
+      "received_after_reconnect": 51,
+      "gap_events_recovered": 10,
+      "lost": 0,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "complete": true,
+      "first_replay_ms": 9.716,
+      "stream_end_ms": 70.986
+    },
+    {
+      "group": "A",
+      "breakpoint": 25,
+      "breakpoint_last_seq": 27,
+      "round": 1,
+      "total_events": 63,
+      "received_before_disconnect": 27,
+      "gap_events_produced": 10,
+      "received_after_reconnect": 63,
+      "gap_events_recovered": 10,
+      "lost": 0,
+      "duplicates": 27,
+      "out_of_order": 1,
+      "complete": true,
+      "first_replay_ms": 18.277,
+      "stream_end_ms": 48.659
+    },
+    {
+      "group": "B",
+      "breakpoint": 25,
+      "breakpoint_last_seq": 27,
+      "round": 1,
+      "total_events": 63,
+      "received_before_disconnect": 27,
+      "gap_events_produced": 10,
+      "received_after_reconnect": 36,
+      "gap_events_recovered": 10,
+      "lost": 0,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "complete": true,
+      "first_replay_ms": 7.858,
+      "stream_end_ms": 51.739
+    },
+    {
+      "group": "A",
+      "breakpoint": 25,
+      "breakpoint_last_seq": 27,
+      "round": 2,
+      "total_events": 63,
+      "received_before_disconnect": 27,
+      "gap_events_produced": 10,
+      "received_after_reconnect": 63,
+      "gap_events_recovered": 10,
+      "lost": 0,
+      "duplicates": 27,
+      "out_of_order": 1,
+      "complete": true,
+      "first_replay_ms": 16.373,
+      "stream_end_ms": 39.948
+    },
+    {
+      "group": "B",
+      "breakpoint": 25,
+      "breakpoint_last_seq": 27,
+      "round": 2,
+      "total_events": 63,
+      "received_before_disconnect": 27,
+      "gap_events_produced": 10,
+      "received_after_reconnect": 36,
+      "gap_events_recovered": 10,
+      "lost": 0,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "complete": true,
+      "first_replay_ms": 7.339,
+      "stream_end_ms": 54.715
+    },
+    {
+      "group": "A",
+      "breakpoint": 25,
+      "breakpoint_last_seq": 27,
+      "round": 3,
+      "total_events": 63,
+      "received_before_disconnect": 27,
+      "gap_events_produced": 10,
+      "received_after_reconnect": 63,
+      "gap_events_recovered": 10,
+      "lost": 0,
+      "duplicates": 27,
+      "out_of_order": 1,
+      "complete": true,
+      "first_replay_ms": 18.972,
+      "stream_end_ms": 49.84
+    },
+    {
+      "group": "B",
+      "breakpoint": 25,
+      "breakpoint_last_seq": 27,
+      "round": 3,
+      "total_events": 63,
+      "received_before_disconnect": 27,
+      "gap_events_produced": 10,
+      "received_after_reconnect": 36,
+      "gap_events_recovered": 10,
+      "lost": 0,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "complete": true,
+      "first_replay_ms": 6.615,
+      "stream_end_ms": 41.753
+    },
+    {
+      "group": "A",
+      "breakpoint": 40,
+      "breakpoint_last_seq": 42,
+      "round": 1,
+      "total_events": 63,
+      "received_before_disconnect": 42,
+      "gap_events_produced": 10,
+      "received_after_reconnect": 63,
+      "gap_events_recovered": 10,
+      "lost": 0,
+      "duplicates": 42,
+      "out_of_order": 1,
+      "complete": true,
+      "first_replay_ms": 32.825,
+      "stream_end_ms": 43.726
+    },
+    {
+      "group": "B",
+      "breakpoint": 40,
+      "breakpoint_last_seq": 42,
+      "round": 1,
+      "total_events": 63,
+      "received_before_disconnect": 42,
+      "gap_events_produced": 10,
+      "received_after_reconnect": 21,
+      "gap_events_recovered": 10,
+      "lost": 0,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "complete": true,
+      "first_replay_ms": 9.606,
+      "stream_end_ms": 27.833
+    },
+    {
+      "group": "A",
+      "breakpoint": 40,
+      "breakpoint_last_seq": 42,
+      "round": 2,
+      "total_events": 63,
+      "received_before_disconnect": 42,
+      "gap_events_produced": 10,
+      "received_after_reconnect": 63,
+      "gap_events_recovered": 10,
+      "lost": 0,
+      "duplicates": 42,
+      "out_of_order": 1,
+      "complete": true,
+      "first_replay_ms": 39.92,
+      "stream_end_ms": 55.894
+    },
+    {
+      "group": "B",
+      "breakpoint": 40,
+      "breakpoint_last_seq": 42,
+      "round": 2,
+      "total_events": 63,
+      "received_before_disconnect": 42,
+      "gap_events_produced": 10,
+      "received_after_reconnect": 21,
+      "gap_events_recovered": 10,
+      "lost": 0,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "complete": true,
+      "first_replay_ms": 9.005,
+      "stream_end_ms": 32.885
+    },
+    {
+      "group": "A",
+      "breakpoint": 40,
+      "breakpoint_last_seq": 42,
+      "round": 3,
+      "total_events": 63,
+      "received_before_disconnect": 42,
+      "gap_events_produced": 10,
+      "received_after_reconnect": 63,
+      "gap_events_recovered": 10,
+      "lost": 0,
+      "duplicates": 42,
+      "out_of_order": 1,
+      "complete": true,
+      "first_replay_ms": 34.097,
+      "stream_end_ms": 41.781
+    },
+    {
+      "group": "B",
+      "breakpoint": 40,
+      "breakpoint_last_seq": 42,
+      "round": 3,
+      "total_events": 63,
+      "received_before_disconnect": 42,
+      "gap_events_produced": 10,
+      "received_after_reconnect": 21,
+      "gap_events_recovered": 10,
+      "lost": 0,
+      "duplicates": 0,
+      "out_of_order": 0,
+      "complete": true,
+      "first_replay_ms": 5.597,
+      "stream_end_ms": 21.806
+    }
+  ],
+  "aggregates": {
+    "A": {
+      "rounds": 9,
+      "complete_all": true,
+      "total_events": {
+        "sum": 567,
+        "mean": 63.0
+      },
+      "received_before_disconnect": {
+        "sum": 243,
+        "mean": 27.0
+      },
+      "gap_events_produced": {
+        "sum": 90,
+        "mean": 10.0
+      },
+      "received_after_reconnect": {
+        "sum": 567,
+        "mean": 63.0
+      },
+      "gap_events_recovered": {
+        "sum": 90,
+        "mean": 10.0
+      },
+      "lost": {
+        "sum": 0,
+        "mean": 0.0
+      },
+      "duplicates": {
+        "sum": 243,
+        "mean": 27.0
+      },
+      "out_of_order": {
+        "sum": 9,
+        "mean": 1.0
+      },
+      "first_replay_ms": {
+        "mean": 24.346,
+        "max": 39.92
+      },
+      "stream_end_ms": {
+        "mean": 60.992,
+        "max": 130.65
+      }
+    },
+    "B": {
+      "rounds": 9,
+      "complete_all": true,
+      "total_events": {
+        "sum": 567,
+        "mean": 63.0
+      },
+      "received_before_disconnect": {
+        "sum": 243,
+        "mean": 27.0
+      },
+      "gap_events_produced": {
+        "sum": 90,
+        "mean": 10.0
+      },
+      "received_after_reconnect": {
+        "sum": 324,
+        "mean": 36.0
+      },
+      "gap_events_recovered": {
+        "sum": 90,
+        "mean": 10.0
+      },
+      "lost": {
+        "sum": 0,
+        "mean": 0.0
+      },
+      "duplicates": {
+        "sum": 0,
+        "mean": 0.0
+      },
+      "out_of_order": {
+        "sum": 0,
+        "mean": 0.0
+      },
+      "first_replay_ms": {
+        "mean": 8.197,
+        "max": 9.716
+      },
+      "stream_end_ms": {
+        "mean": 53.355,
+        "max": 90.025
+      }
+    }
+  }
+}

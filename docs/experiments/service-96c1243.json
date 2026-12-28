@@ -1,0 +1,464 @@
+{
+  "commit": "96c1243e5d84069b268fe78c8272e5aac1c781c1",
+  "date": "2026-12-28",
+  "environment": {
+    "python_version": "3.12.16",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 24
+  },
+  "gradient_parameters": {
+    "levels": [
+      20,
+      50,
+      100,
+      200,
+      500
+    ],
+    "seed": 20261223,
+    "fake_agent_delay_ms": 5.0,
+    "percentile_method": "nearest-rank (ceil(p/100*n))",
+    "terminal_qps_definition": "count of submissions whose wait_for_terminal() returned a terminal status / seconds from barrier release until all futures completed (before worker-pool shutdown)"
+  },
+  "gradient": [
+    {
+      "round": 1,
+      "concurrency": 20,
+      "submissions": 20,
+      "succeeded": 20,
+      "errors": 0,
+      "unique_runs": 20,
+      "side_effects": 20,
+      "total_elapsed_ms": 45.025,
+      "terminal_qps": 444.197,
+      "terminal_latency_ms": {
+        "p50": 31.54,
+        "p95": 44.774,
+        "p99": 44.821,
+        "sample_count": 20
+      }
+    },
+    {
+      "round": 1,
+      "concurrency": 50,
+      "submissions": 50,
+      "succeeded": 50,
+      "errors": 0,
+      "unique_runs": 50,
+      "side_effects": 50,
+      "total_elapsed_ms": 100.93,
+      "terminal_qps": 495.392,
+      "terminal_latency_ms": {
+        "p50": 57.481,
+        "p95": 99.338,
+        "p99": 100.504,
+        "sample_count": 50
+      }
+    },
+    {
+      "round": 1,
+      "concurrency": 100,
+      "submissions": 100,
+      "succeeded": 100,
+      "errors": 0,
+      "unique_runs": 100,
+      "side_effects": 100,
+      "total_elapsed_ms": 201.162,
+      "terminal_qps": 497.113,
+      "terminal_latency_ms": {
+        "p50": 110.312,
+        "p95": 194.284,
+        "p99": 197.933,
+        "sample_count": 100
+      }
+    },
+    {
+      "round": 1,
+      "concurrency": 200,
+      "submissions": 200,
+      "succeeded": 200,
+      "errors": 0,
+      "unique_runs": 200,
+      "side_effects": 200,
+      "total_elapsed_ms": 384.195,
+      "terminal_qps": 520.569,
+      "terminal_latency_ms": {
+        "p50": 199.18,
+        "p95": 371.264,
+        "p99": 380.995,
+        "sample_count": 200
+      }
+    },
+    {
+      "round": 1,
+      "concurrency": 500,
+      "submissions": 500,
+      "succeeded": 500,
+      "errors": 0,
+      "unique_runs": 500,
+      "side_effects": 500,
+      "total_elapsed_ms": 1010.006,
+      "terminal_qps": 495.047,
+      "terminal_latency_ms": {
+        "p50": 512.732,
+        "p95": 955.785,
+        "p99": 995.051,
+        "sample_count": 500
+      }
+    },
+    {
+      "round": 2,
+      "concurrency": 20,
+      "submissions": 20,
+      "succeeded": 20,
+      "errors": 0,
+      "unique_runs": 20,
+      "side_effects": 20,
+      "total_elapsed_ms": 41.804,
+      "terminal_qps": 478.427,
+      "terminal_latency_ms": {
+        "p50": 25.501,
+        "p95": 40.785,
+        "p99": 41.567,
+        "sample_count": 20
+      }
+    },
+    {
+      "round": 2,
+      "concurrency": 50,
+      "submissions": 50,
+      "succeeded": 50,
+      "errors": 0,
+      "unique_runs": 50,
+      "side_effects": 50,
+      "total_elapsed_ms": 92.981,
+      "terminal_qps": 537.742,
+      "terminal_latency_ms": {
+        "p50": 50.629,
+        "p95": 90.205,
+        "p99": 92.646,
+        "sample_count": 50
+      }
+    },
+    {
+      "round": 2,
+      "concurrency": 100,
+      "submissions": 100,
+      "succeeded": 100,
+      "errors": 0,
+      "unique_runs": 100,
+      "side_effects": 100,
+      "total_elapsed_ms": 185.935,
+      "terminal_qps": 537.824,
+      "terminal_latency_ms": {
+        "p50": 96.177,
+        "p95": 178.507,
+        "p99": 185.276,
+        "sample_count": 100
+      }
+    },
+    {
+      "round": 2,
+      "concurrency": 200,
+      "submissions": 200,
+      "succeeded": 200,
+      "errors": 0,
+      "unique_runs": 200,
+      "side_effects": 200,
+      "total_elapsed_ms": 383.108,
+      "terminal_qps": 522.045,
+      "terminal_latency_ms": {
+        "p50": 207.953,
+        "p95": 372.391,
+        "p99": 381.966,
+        "sample_count": 200
+      }
+    },
+    {
+      "round": 2,
+      "concurrency": 500,
+      "submissions": 500,
+      "succeeded": 500,
+      "errors": 0,
+      "unique_runs": 500,
+      "side_effects": 500,
+      "total_elapsed_ms": 975.073,
+      "terminal_qps": 512.782,
+      "terminal_latency_ms": {
+        "p50": 481.367,
+        "p95": 932.245,
+        "p99": 967.847,
+        "sample_count": 500
+      }
+    },
+    {
+      "round": 3,
+      "concurrency": 20,
+      "submissions": 20,
+      "succeeded": 20,
+      "errors": 0,
+      "unique_runs": 20,
+      "side_effects": 20,
+      "total_elapsed_ms": 41.964,
+      "terminal_qps": 476.597,
+      "terminal_latency_ms": {
+        "p50": 28.044,
+        "p95": 39.523,
+        "p99": 41.716,
+        "sample_count": 20
+      }
+    },
+    {
+      "round": 3,
+      "concurrency": 50,
+      "submissions": 50,
+      "succeeded": 50,
+      "errors": 0,
+      "unique_runs": 50,
+      "side_effects": 50,
+      "total_elapsed_ms": 99.097,
+      "terminal_qps": 504.557,
+      "terminal_latency_ms": {
+        "p50": 57.217,
+        "p95": 95.643,
+        "p99": 98.698,
+        "sample_count": 50
+      }
+    },
+    {
+      "round": 3,
+      "concurrency": 100,
+      "submissions": 100,
+      "succeeded": 100,
+      "errors": 0,
+      "unique_runs": 100,
+      "side_effects": 100,
+      "total_elapsed_ms": 193.819,
+      "terminal_qps": 515.944,
+      "terminal_latency_ms": {
+        "p50": 102.628,
+        "p95": 186.608,
+        "p99": 190.86,
+        "sample_count": 100
+      }
+    },
+    {
+      "round": 3,
+      "concurrency": 200,
+      "submissions": 200,
+      "succeeded": 200,
+      "errors": 0,
+      "unique_runs": 200,
+      "side_effects": 200,
+      "total_elapsed_ms": 387.559,
+      "terminal_qps": 516.051,
+      "terminal_latency_ms": {
+        "p50": 201.424,
+        "p95": 371.355,
+        "p99": 383.553,
+        "sample_count": 200
+      }
+    },
+    {
+      "round": 3,
+      "concurrency": 500,
+      "submissions": 500,
+      "succeeded": 500,
+      "errors": 0,
+      "unique_runs": 500,
+      "side_effects": 500,
+      "total_elapsed_ms": 1022.284,
+      "terminal_qps": 489.101,
+      "terminal_latency_ms": {
+        "p50": 516.688,
+        "p95": 969.784,
+        "p99": 1011.0,
+        "sample_count": 500
+      }
+    }
+  ],
+  "multi_instance": {
+    "same_key": {
+      "processes": 2,
+      "submissions_per_process": 50,
+      "total_submissions": 100,
+      "unique_idempotency_keys": 1,
+      "expected_unique_runs": 1,
+      "unique_runs": 1,
+      "side_effects": 1,
+      "duplicate_side_effects": 0,
+      "missing_side_effects": 0,
+      "errors_count": 0,
+      "run_state_inconsistencies": 0
+    },
+    "different_keys": {
+      "processes": 2,
+      "submissions_per_process": 50,
+      "total_submissions": 100,
+      "unique_idempotency_keys": 100,
+      "expected_unique_runs": 100,
+      "unique_runs": 100,
+      "side_effects": 100,
+      "duplicate_side_effects": 0,
+      "missing_side_effects": 0,
+      "errors_count": 0,
+      "run_state_inconsistencies": 0
+    },
+    "mixed": {
+      "processes": 2,
+      "submissions_per_process": 50,
+      "total_submissions": 100,
+      "unique_idempotency_keys": 51,
+      "expected_unique_runs": 51,
+      "unique_runs": 51,
+      "side_effects": 51,
+      "duplicate_side_effects": 0,
+      "missing_side_effects": 0,
+      "errors_count": 0,
+      "run_state_inconsistencies": 0
+    },
+    "cold_start_race": {
+      "rounds": 10,
+      "success_rounds": 10,
+      "failure_rounds": 0,
+      "errors_count": 0
+    }
+  },
+  "sse_recovery": [
+    {
+      "group": "cursor",
+      "subscribers": 10,
+      "total_events": 63,
+      "subscribers_complete": 10,
+      "lost": {
+        "sum": 0,
+        "max": 0
+      },
+      "duplicates": {
+        "sum": 0,
+        "max": 0
+      },
+      "out_of_order": {
+        "sum": 0,
+        "max": 0
+      },
+      "first_replay_ms": {
+        "count": 10,
+        "p50": 14.22,
+        "p95": 14.833,
+        "min": 13.528,
+        "max": 14.833
+      },
+      "error_count": 0
+    },
+    {
+      "group": "control",
+      "subscribers": 10,
+      "total_events": 63,
+      "subscribers_complete": 10,
+      "lost": {
+        "sum": 0,
+        "max": 0
+      },
+      "duplicates": {
+        "sum": 270,
+        "max": 27
+      },
+      "out_of_order": {
+        "sum": 10,
+        "max": 1
+      },
+      "first_replay_ms": {
+        "count": 10,
+        "p50": 67.628,
+        "p95": 69.685,
+        "min": 66.097,
+        "max": 69.685
+      },
+      "error_count": 0
+    },
+    {
+      "group": "cursor",
+      "subscribers": 25,
+      "total_events": 63,
+      "subscribers_complete": 25,
+      "lost": {
+        "sum": 0,
+        "max": 0
+      },
+      "duplicates": {
+        "sum": 0,
+        "max": 0
+      },
+      "out_of_order": {
+        "sum": 0,
+        "max": 0
+      },
+      "first_replay_ms": {
+        "count": 25,
+        "p50": 35.283,
+        "p95": 36.215,
+        "min": 34.127,
+        "max": 36.615
+      },
+      "error_count": 0
+    },
+    {
+      "group": "control",
+      "subscribers": 25,
+      "total_events": 63,
+      "subscribers_complete": 25,
+      "lost": {
+        "sum": 0,
+        "max": 0
+      },
+      "duplicates": {
+        "sum": 675,
+        "max": 27
+      },
+      "out_of_order": {
+        "sum": 25,
+        "max": 1
+      },
+      "first_replay_ms": {
+        "count": 25,
+        "p50": 146.805,
+        "p95": 153.126,
+        "min": 141.992,
+        "max": 160.221
+      },
+      "error_count": 0
+    }
+  ],
+  "independent_sse": [
+    {
+      "shared": false,
+      "queries": 672,
+      "correct": 32
+    },
+    {
+      "shared": true,
+      "queries": 672,
+      "correct": 32
+    },
+    {
+      "shared": true,
+      "queries": 672,
+      "correct": 32
+    },
+    {
+      "shared": false,
+      "queries": 672,
+      "correct": 32
+    },
+    {
+      "shared": false,
+      "queries": 672,
+      "correct": 32
+    },
+    {
+      "shared": true,
+      "queries": 672,
+      "correct": 32
+    }
+  ]
+}

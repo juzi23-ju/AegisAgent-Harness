@@ -1,0 +1,31 @@
+# Secrets / local configuration (keep the example file)
+.env
+.env.*
+!.env.example
+
+# Local databases and runtime state
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/*.sqlite3
+*.log
+**/*.log
+logs/
+data/
+
+# VCS, virtualenvs, caches, temp and review artifacts
+.git
+.venv
+venv
+__pycache__
+**/__pycache__
+.pytest_cache
+**/pytest-of-*/
+aegis-agent-review-fixes*/
+.h5s1-tmp
+r*-brief.md
+**/r*-brief.md

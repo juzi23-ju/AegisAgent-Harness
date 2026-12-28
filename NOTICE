@@ -1,0 +1,7 @@
+AegisAgent Harness
+Portions of the agent framework are derived from LightAgent by Wanxing AI
+(https://github.com/wanxingai/LightAgent), licensed under Apache-2.0.
+The framework has been modified for AegisAgent Harness.
+
+The upstream author and license notices are retained.
+AegisAgent Harness is maintained by juzi23-ju.

@@ -1,0 +1,1016 @@
+{
+  "experiment": "exp73-multi-instance-idempotency-state-consistency",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "python": "3.12.16",
+    "python_implementation": "CPython",
+    "sqlite_version": "3.54.1"
+  },
+  "parameters": {
+    "per_process": 50,
+    "seed": 20261223,
+    "processes": 2,
+    "start_method": "spawn",
+    "payload": {
+      "experiment": "exp73-multi-instance",
+      "payload": "same-payload"
+    },
+    "payload_digest": "7ac996c7b41660e2efbea706af65316877aedc3463d6ed469187ac6b75303766",
+    "fake_agent_delay_ms": 5.0,
+    "terminal_wait_timeout_seconds": 30.0,
+    "terminal_poll_interval_seconds": 0.001,
+    "fresh_sqlite_per_scenario": true,
+    "main_scenarios_db_preinitialized": true,
+    "construct_max_retries": 5,
+    "construct_retry_backoff_seconds": 0.05,
+    "construct_retry_backoff_max_seconds": 1.0,
+    "cold_start_race_rounds": 10,
+    "side_effect_counting": "实验侧跨进程计数手段：每场景独立共享 SQLite 计数表 execution_events，每次 FakeAgent 实际执行原子 INSERT 一行（+1）；非生产代码。"
+  },
+  "scenarios": {
+    "same_key": {
+      "scenario": "same_key",
+      "description": "Two processes each concurrently submit per_process requests with one shared idempotency_key and identical payload.",
+      "processes": 2,
+      "submissions_per_process": 50,
+      "total_submissions": 100,
+      "unique_idempotency_keys": 1,
+      "expected_unique_runs": 1,
+      "unique_runs": 1,
+      "unique_runs_matches_expected": true,
+      "unique_run_ids": [
+        "run_37f9f66176104da39d2914b629e83e50"
+      ],
+      "side_effects": 1,
+      "side_effects_by_pid": {
+        "55988": 1
+      },
+      "duplicate_side_effects": 0,
+      "missing_side_effects": 0,
+      "errors_count": 0,
+      "error_samples": [],
+      "error_messages": [],
+      "error_types": {},
+      "construct_retries": 0,
+      "construct_retry_errors": [],
+      "db_preinitialized": true,
+      "submission_statuses": {
+        "succeeded": 100
+      },
+      "unique_run_statuses": {
+        "succeeded": 1
+      },
+      "returned_run_ids_count": 100,
+      "all_submissions_returned_run_id": true,
+      "distinct_returned_run_ids": 1,
+      "returned_run_ids_consistent": true,
+      "run_id_overlap_between_processes": 1,
+      "run_state_inconsistencies": 0,
+      "run_state_inconsistent_run_ids": [],
+      "distinct_contents": 1,
+      "sample_content": "exp73:7ac996c7b41660e2",
+      "content_consistent_across_submissions": true,
+      "latency_p50_ms": 91.518,
+      "latency_p95_ms": 108.382,
+      "elapsed_ms": 2903.309,
+      "per_process": [
+        {
+          "process_index": 0,
+          "pid": 55988,
+          "submissions": 50,
+          "same_key_submissions": 50,
+          "unique_key_submissions": 0,
+          "returned_run_ids_count": 50,
+          "distinct_returned_run_ids": [
+            "run_37f9f66176104da39d2914b629e83e50"
+          ],
+          "statuses": {
+            "succeeded": 50
+          },
+          "errors_count": 0,
+          "construct_retries": 0,
+          "side_effects": 1
+        },
+        {
+          "process_index": 1,
+          "pid": 69332,
+          "submissions": 50,
+          "same_key_submissions": 50,
+          "unique_key_submissions": 0,
+          "returned_run_ids_count": 50,
+          "distinct_returned_run_ids": [
+            "run_37f9f66176104da39d2914b629e83e50"
+          ],
+          "statuses": {
+            "succeeded": 50
+          },
+          "errors_count": 0,
+          "construct_retries": 0,
+          "side_effects": 0
+        }
+      ]
+    },
+    "different_keys": {
+      "scenario": "different_keys",
+      "description": "Two processes each concurrently submit per_process requests, every submission with a unique idempotency_key.",
+      "processes": 2,
+      "submissions_per_process": 50,
+      "total_submissions": 100,
+      "unique_idempotency_keys": 100,
+      "expected_unique_runs": 100,
+      "unique_runs": 100,
+      "unique_runs_matches_expected": true,
+      "unique_run_ids": [
+        "run_001ae3db48ed49cd8257c279375acb7e",
+        "run_0075492e81954bb49af360288ff7e94f",
+        "run_00a9186419b647deb9c9ded4b7ad3ce3",
+        "run_05aa7267d85a49a98b5e1637eb97a519",
+        "run_06e258e2f48e40e1bae91cad8b50a810",
+        "run_099d51eff2e243ec8c8973eb8b659848",
+        "run_0a9dc847f68e40e4ad95f3fca3ff9ef0",
+        "run_0cd66e2fe4a7487b8e17dad4a14cca6d",
+        "run_12a2326bcc3c4157a2f49a93c4d4cb85",
+        "run_1355b621ecab42ab972b1c9123b7bb74",
+        "run_18ca74f0b722483a888489731ec93def",
+        "run_1c60a8248de34eb5a31d94846f49b93e",
+        "run_1cc7a06db6fb4809828573348686fe52",
+        "run_1e8f8824005b4e1385c0b99319f329d7",
+        "run_1f7da4e958454d1f9bdc5920dbce09e9",
+        "run_1f8eed9c266c4b3faa43e02eb339ae73",
+        "run_224318e213f4412b8959ee0cac8f8548",
+        "run_25cd5f8cfffb460eb8c67cf407fcaaff",
+        "run_27080285dc144f30abd6483a78bc0923",
+        "run_28702798be04499f96cb7f0cb66a29c5",
+        "run_2bbb2bec36284537946c2fa3451b40c6",
+        "run_2e27124d437446088a3e2dc1b46d94ce",
+        "run_3526047d2f694d2680a04f8c2bc8d419",
+        "run_362503ad12b440f2a554579a6c3096e2",
+        "run_3a06298d033d4d3d811dd46c8ca5ebaf",
+        "run_3a2319e8e5474dcaa185a6ecf0311763",
+        "run_3dcb6bd3844846d480abdf7422446935",
+        "run_40995fae8950429b802fbb963c20f055",
+        "run_4120620bafb84347b2850b20631d7e63",
+        "run_41af8b9fd277407c89499540eb748256",
+        "run_41cc36f42328422fb9de0618e1f57c5f",
+        "run_43c52310b4e446a4b9b6c5af8e5d064d",
+        "run_450497d9882c41db8437e4a7bdc47719",
+        "run_4dfbd356ff964067bcc0249d7635068c",
+        "run_4e324a3fa3744b21ba20153a893fecbc",
+        "run_4f2c3315ab4c407f90207e6a0ec5a6d3",
+        "run_53bcfe21b09e4da8bba05ac885628a19",
+        "run_54ddadd5de864310a5f8eb1906d65d60",
+        "run_54df04a4c3d04e37a7bea20d9d9bb04b",
+        "run_5543674dbc254810b39cbe36909f693e",
+        "run_5bdc42ef3ba84de9b15e62bb9669d4df",
+        "run_5e618eadc48344e2ac639d453be178f5",
+        "run_609c55c17a9b44ca86d911d5b5b8e180",
+        "run_60b6174786ec4802a70608466ef14962",
+        "run_62916619703f48c49ed8d0c8f4661368",
+        "run_63224de9e8d24090af83fb17e9591edc",
+        "run_64843db346fb44209cfb77b11f9baf4b",
+        "run_6a5b653f630d47e4896e0e1d6a9c44c0",
+        "run_6b28baed1e9b4a02a8692830b5c1a89c",
+        "run_7511dfeac237458594874c7fe8db7559",
+        "run_75f3e11031954acf9029b716778be779",
+        "run_7714ffc1b9fe408aaffc9df1102c99fb",
+        "run_797ee1fb7afb473eb44b7ee07a353d27",
+        "run_7c7313040980438d9a6a5217a894fb06",
+        "run_7d2df013fe064d48a15bb92d1b99f3eb",
+        "run_7e18e99bc9264adbb9d41f42fbbf1eaf",
+        "run_87a58a1a6a8140669e03063fcb010e65",
+        "run_8d72c909d263425297e91d948008803c",
+        "run_8f1ec4c2e8a3455c9efef265e4281fd2",
+        "run_989518d05fa447ae86bf3ad65197a109",
+        "run_9adb5d44ec574e18889c2ae2610ec374",
+        "run_9d574b540c814a94b95f0920829c04d4",
+        "run_9dbc572f1d0848298f6da4fa811716be",
+        "run_a1eb880a4da64f7d8638f1eaae6c9997",
+        "run_a4a33fad7fef42239f5a7433bd6fcb4b",
+        "run_ac2370023a6d4653b6d5c5d50a82dc6a",
+        "run_acb969b4c7e9424c95bcdfd4b0f417e6",
+        "run_b10d807343a9476986740ec1640e54f9",
+        "run_b16785e6bcf24655b5f2dad5cd7a8905",
+        "run_b1b563ffd4754bb791f9d6022873425e",
+        "run_b2456fef9cec4528a4cab94effc38185",
+        "run_b26d527c0e1940d38f9fe219970ab642",
+        "run_b2cbc7f5a5ba4d2aacfe54807a18583f",
+        "run_b54b5d8dacb342f3aa4d5a09e017e33b",
+        "run_b71f933433804c56a0e86ffaeb7c24fc",
+        "run_baa8cff78e72406aa900af48dede1bf1",
+        "run_cb95407819ad430cb7486245630a4844",
+        "run_cc344cf9df3243d9aab7a64330418dcb",
+        "run_cd38f991098d4ec9bb85791b6e297558",
+        "run_cdbe70573bb64802988d1d38fbfc9dd4",
+        "run_cef6acab3c4c4ed4963d1c0894999344",
+        "run_d2207f28703640928e08aca86acfe48f",
+        "run_d2c6068560d344eb8d8d2f8cfde6e11d",
+        "run_d57eebc141c346269cb74da63aa9d847",
+        "run_d7afabbf9692406c9bb63e55a75267fd",
+        "run_dc7a222edad94c03a1e357b30c854acc",
+        "run_dca094167e8e4ff8a343a9a720b48dbb",
+        "run_dd2c48ff2c604b5a9c21028833da27f4",
+        "run_deb9bb3323fb4a0dba7374728754797e",
+        "run_dfdf43c465074df28a30d499f489498c",
+        "run_e1dec656e3ed4e27818e230c72ced301",
+        "run_e379b95fdc1f4dafbcd28cb7f7955028",
+        "run_e38fd5cfd6194512b5fdf868d3d29e9f",
+        "run_e420e07818574649aa8b2ae216924bcc",
+        "run_e98554e78fba4e91819ddc6d847a247c",
+        "run_f164f1d708d44bd296d2409d501b6579",
+        "run_f93c2d2b1ffb4c4e9a1d38a5b7d23d27",
+        "run_f93f0a90f7b441bf8582eef48a00b655",
+        "run_fcb3d3f573184d6994a5d3f01cd4f513",
+        "run_fded86d9a53248bc81478635c7d53635"
+      ],
+      "side_effects": 100,
+      "side_effects_by_pid": {
+        "52300": 50,
+        "58356": 50
+      },
+      "duplicate_side_effects": 0,
+      "missing_side_effects": 0,
+      "errors_count": 0,
+      "error_samples": [],
+      "error_messages": [],
+      "error_types": {},
+      "construct_retries": 0,
+      "construct_retry_errors": [],
+      "db_preinitialized": true,
+      "submission_statuses": {
+        "succeeded": 100
+      },
+      "unique_run_statuses": {
+        "succeeded": 100
+      },
+      "returned_run_ids_count": 100,
+      "all_submissions_returned_run_id": true,
+      "distinct_returned_run_ids": 100,
+      "returned_run_ids_consistent": false,
+      "run_id_overlap_between_processes": 0,
+      "run_state_inconsistencies": 0,
+      "run_state_inconsistent_run_ids": [],
+      "distinct_contents": 1,
+      "sample_content": "exp73:7ac996c7b41660e2",
+      "content_consistent_across_submissions": true,
+      "latency_p50_ms": 412.527,
+      "latency_p95_ms": 787.917,
+      "elapsed_ms": 3588.939,
+      "per_process": [
+        {
+          "process_index": 0,
+          "pid": 58356,
+          "submissions": 50,
+          "same_key_submissions": 0,
+          "unique_key_submissions": 50,
+          "returned_run_ids_count": 50,
+          "distinct_returned_run_ids": [
+            "run_001ae3db48ed49cd8257c279375acb7e",
+            "run_00a9186419b647deb9c9ded4b7ad3ce3",
+            "run_06e258e2f48e40e1bae91cad8b50a810",
+            "run_12a2326bcc3c4157a2f49a93c4d4cb85",
+            "run_1355b621ecab42ab972b1c9123b7bb74",
+            "run_18ca74f0b722483a888489731ec93def",
+            "run_1f8eed9c266c4b3faa43e02eb339ae73",
+            "run_2e27124d437446088a3e2dc1b46d94ce",
+            "run_3526047d2f694d2680a04f8c2bc8d419",
+            "run_362503ad12b440f2a554579a6c3096e2",
+            "run_3a06298d033d4d3d811dd46c8ca5ebaf",
+            "run_3dcb6bd3844846d480abdf7422446935",
+            "run_43c52310b4e446a4b9b6c5af8e5d064d",
+            "run_4e324a3fa3744b21ba20153a893fecbc",
+            "run_4f2c3315ab4c407f90207e6a0ec5a6d3",
+            "run_53bcfe21b09e4da8bba05ac885628a19",
+            "run_54ddadd5de864310a5f8eb1906d65d60",
+            "run_5543674dbc254810b39cbe36909f693e",
+            "run_5e618eadc48344e2ac639d453be178f5",
+            "run_60b6174786ec4802a70608466ef14962",
+            "run_64843db346fb44209cfb77b11f9baf4b",
+            "run_6b28baed1e9b4a02a8692830b5c1a89c",
+            "run_75f3e11031954acf9029b716778be779",
+            "run_797ee1fb7afb473eb44b7ee07a353d27",
+            "run_7c7313040980438d9a6a5217a894fb06",
+            "run_7d2df013fe064d48a15bb92d1b99f3eb",
+            "run_7e18e99bc9264adbb9d41f42fbbf1eaf",
+            "run_8d72c909d263425297e91d948008803c",
+            "run_8f1ec4c2e8a3455c9efef265e4281fd2",
+            "run_989518d05fa447ae86bf3ad65197a109",
+            "run_a4a33fad7fef42239f5a7433bd6fcb4b",
+            "run_b10d807343a9476986740ec1640e54f9",
+            "run_b16785e6bcf24655b5f2dad5cd7a8905",
+            "run_b1b563ffd4754bb791f9d6022873425e",
+            "run_b2cbc7f5a5ba4d2aacfe54807a18583f",
+            "run_b54b5d8dacb342f3aa4d5a09e017e33b",
+            "run_b71f933433804c56a0e86ffaeb7c24fc",
+            "run_cb95407819ad430cb7486245630a4844",
+            "run_cc344cf9df3243d9aab7a64330418dcb",
+            "run_cd38f991098d4ec9bb85791b6e297558",
+            "run_d2c6068560d344eb8d8d2f8cfde6e11d",
+            "run_d57eebc141c346269cb74da63aa9d847",
+            "run_d7afabbf9692406c9bb63e55a75267fd",
+            "run_dc7a222edad94c03a1e357b30c854acc",
+            "run_dd2c48ff2c604b5a9c21028833da27f4",
+            "run_dfdf43c465074df28a30d499f489498c",
+            "run_e1dec656e3ed4e27818e230c72ced301",
+            "run_e38fd5cfd6194512b5fdf868d3d29e9f",
+            "run_e98554e78fba4e91819ddc6d847a247c",
+            "run_f93f0a90f7b441bf8582eef48a00b655"
+          ],
+          "statuses": {
+            "succeeded": 50
+          },
+          "errors_count": 0,
+          "construct_retries": 0,
+          "side_effects": 50
+        },
+        {
+          "process_index": 1,
+          "pid": 52300,
+          "submissions": 50,
+          "same_key_submissions": 0,
+          "unique_key_submissions": 50,
+          "returned_run_ids_count": 50,
+          "distinct_returned_run_ids": [
+            "run_0075492e81954bb49af360288ff7e94f",
+            "run_05aa7267d85a49a98b5e1637eb97a519",
+            "run_099d51eff2e243ec8c8973eb8b659848",
+            "run_0a9dc847f68e40e4ad95f3fca3ff9ef0",
+            "run_0cd66e2fe4a7487b8e17dad4a14cca6d",
+            "run_1c60a8248de34eb5a31d94846f49b93e",
+            "run_1cc7a06db6fb4809828573348686fe52",
+            "run_1e8f8824005b4e1385c0b99319f329d7",
+            "run_1f7da4e958454d1f9bdc5920dbce09e9",
+            "run_224318e213f4412b8959ee0cac8f8548",
+            "run_25cd5f8cfffb460eb8c67cf407fcaaff",
+            "run_27080285dc144f30abd6483a78bc0923",
+            "run_28702798be04499f96cb7f0cb66a29c5",
+            "run_2bbb2bec36284537946c2fa3451b40c6",
+            "run_3a2319e8e5474dcaa185a6ecf0311763",
+            "run_40995fae8950429b802fbb963c20f055",
+            "run_4120620bafb84347b2850b20631d7e63",
+            "run_41af8b9fd277407c89499540eb748256",
+            "run_41cc36f42328422fb9de0618e1f57c5f",
+            "run_450497d9882c41db8437e4a7bdc47719",
+            "run_4dfbd356ff964067bcc0249d7635068c",
+            "run_54df04a4c3d04e37a7bea20d9d9bb04b",
+            "run_5bdc42ef3ba84de9b15e62bb9669d4df",
+            "run_609c55c17a9b44ca86d911d5b5b8e180",
+            "run_62916619703f48c49ed8d0c8f4661368",
+            "run_63224de9e8d24090af83fb17e9591edc",
+            "run_6a5b653f630d47e4896e0e1d6a9c44c0",
+            "run_7511dfeac237458594874c7fe8db7559",
+            "run_7714ffc1b9fe408aaffc9df1102c99fb",
+            "run_87a58a1a6a8140669e03063fcb010e65",
+            "run_9adb5d44ec574e18889c2ae2610ec374",
+            "run_9d574b540c814a94b95f0920829c04d4",
+            "run_9dbc572f1d0848298f6da4fa811716be",
+            "run_a1eb880a4da64f7d8638f1eaae6c9997",
+            "run_ac2370023a6d4653b6d5c5d50a82dc6a",
+            "run_acb969b4c7e9424c95bcdfd4b0f417e6",
+            "run_b2456fef9cec4528a4cab94effc38185",
+            "run_b26d527c0e1940d38f9fe219970ab642",
+            "run_baa8cff78e72406aa900af48dede1bf1",
+            "run_cdbe70573bb64802988d1d38fbfc9dd4",
+            "run_cef6acab3c4c4ed4963d1c0894999344",
+            "run_d2207f28703640928e08aca86acfe48f",
+            "run_dca094167e8e4ff8a343a9a720b48dbb",
+            "run_deb9bb3323fb4a0dba7374728754797e",
+            "run_e379b95fdc1f4dafbcd28cb7f7955028",
+            "run_e420e07818574649aa8b2ae216924bcc",
+            "run_f164f1d708d44bd296d2409d501b6579",
+            "run_f93c2d2b1ffb4c4e9a1d38a5b7d23d27",
+            "run_fcb3d3f573184d6994a5d3f01cd4f513",
+            "run_fded86d9a53248bc81478635c7d53635"
+          ],
+          "statuses": {
+            "succeeded": 50
+          },
+          "errors_count": 0,
+          "construct_retries": 0,
+          "side_effects": 50
+        }
+      ]
+    },
+    "mixed": {
+      "scenario": "mixed",
+      "description": "Two processes split per_process shared-key submissions (half each) plus per_process unique-key submissions.",
+      "processes": 2,
+      "submissions_per_process": 50,
+      "total_submissions": 100,
+      "unique_idempotency_keys": 51,
+      "expected_unique_runs": 51,
+      "unique_runs": 51,
+      "unique_runs_matches_expected": true,
+      "unique_run_ids": [
+        "run_020139a3de8b4a0ea924d04f3abeadb9",
+        "run_0c8f7c963a6a43ed8b9781885c25b6f0",
+        "run_161581ad1b4d43bc816872e1bbf8a987",
+        "run_1af5e910ddf1447da317763a2b07496d",
+        "run_21a68bc947b9448ab80667ba349f6b87",
+        "run_248318d82b8d4c399aad989f1923bbe4",
+        "run_29129c4a764b41baa092761d97060b24",
+        "run_353cd7f0df014539b7ef9f16c49712c7",
+        "run_35c25e41b1e24b4fb2caf3e3f2cce75f",
+        "run_38e67042f2ce482b8e4219d157d875fb",
+        "run_3dfad760f5314a0f8fe033c81b69da99",
+        "run_4376ecdc49a94c549ec89985c8b303eb",
+        "run_45b18323e49e4e23be5de2bd1e19512c",
+        "run_471d9f8d91c44308b8bd427ea1efd90e",
+        "run_4d3055da5aa64ee49516244c5d1a286e",
+        "run_4f192dd87fc042a28252cb644b913fd0",
+        "run_5207fd3786464d46b190a5407a982a5b",
+        "run_52d6a7395f214360a662ce88ee3925bf",
+        "run_5bb17aed08e94cb68dbc550b54eb1e74",
+        "run_5bc8e324afed445e99419285ed6ac63b",
+        "run_61753c684cc34953b1041cce66b29e99",
+        "run_62f9c7b9c3364a3c91095f7c4b8bcb68",
+        "run_64d2a71cfbb849afb0788bb5a68fa67f",
+        "run_657f18e393724708abdc9578d5aa575f",
+        "run_65849485d91144cda89a16a4fee14582",
+        "run_69fbf3c7c925442f9b6c6263211bcbba",
+        "run_6f0eedba4c754d859f2e258d703650d6",
+        "run_84ef8ba2740641969f4f7eb57a3c086c",
+        "run_8596e1babb944794a36dce3af3550da0",
+        "run_85bbd511b2654066a347f82bff03dad4",
+        "run_9018d2a5de024cbf91eeba0df6cf32c3",
+        "run_91709d74b226485fb62f917f0e8c4831",
+        "run_9434254087a047bfb19726eb32f4fa80",
+        "run_981d2b4a390f4e1ea8772d1197e2ca92",
+        "run_98b77e6dd19c4ae5a8751a8d5146ed53",
+        "run_ac2f392bc1b04a69bd23a4813436c733",
+        "run_b68d9d45749c46ffa0f75278afa5fb7a",
+        "run_bba0834ce96d4f628573b3caa1cc65cf",
+        "run_bf319970fa2044718b55f247123687aa",
+        "run_c004e1f985cb4a7894f691c4b7b3e144",
+        "run_c41463c4c8cd49b981854d4fdaf30298",
+        "run_c456648ac30641768c9aa3ab936568c0",
+        "run_c8cb7350e0694660b64baaf277999096",
+        "run_c8ffefbe4ba046b3bb9884f5c2c92c3a",
+        "run_dc27b75be52c431a8b9c3ff9770cf10e",
+        "run_e0187f48e0984933b4bd2ccba880ac84",
+        "run_e1f69df3b9ba4aa091d554c5ed19a3f6",
+        "run_e476701d02584877a76ee98af0766a84",
+        "run_e9731fed85b84598883c202d05aece01",
+        "run_edabbbb4380847318c759640bd996fad",
+        "run_f739f0d88dbd4c958d7066a3b74e0e37"
+      ],
+      "side_effects": 51,
+      "side_effects_by_pid": {
+        "43200": 26,
+        "43356": 25
+      },
+      "duplicate_side_effects": 0,
+      "missing_side_effects": 0,
+      "errors_count": 0,
+      "error_samples": [],
+      "error_messages": [],
+      "error_types": {},
+      "construct_retries": 0,
+      "construct_retry_errors": [],
+      "db_preinitialized": true,
+      "submission_statuses": {
+        "succeeded": 100
+      },
+      "unique_run_statuses": {
+        "succeeded": 51
+      },
+      "returned_run_ids_count": 100,
+      "all_submissions_returned_run_id": true,
+      "distinct_returned_run_ids": 51,
+      "returned_run_ids_consistent": false,
+      "run_id_overlap_between_processes": 1,
+      "run_state_inconsistencies": 0,
+      "run_state_inconsistent_run_ids": [],
+      "distinct_contents": 1,
+      "sample_content": "exp73:7ac996c7b41660e2",
+      "content_consistent_across_submissions": true,
+      "latency_p50_ms": 189.124,
+      "latency_p95_ms": 464.216,
+      "elapsed_ms": 3320.612,
+      "per_process": [
+        {
+          "process_index": 0,
+          "pid": 43200,
+          "submissions": 50,
+          "same_key_submissions": 25,
+          "unique_key_submissions": 25,
+          "returned_run_ids_count": 50,
+          "distinct_returned_run_ids": [
+            "run_0c8f7c963a6a43ed8b9781885c25b6f0",
+            "run_161581ad1b4d43bc816872e1bbf8a987",
+            "run_1af5e910ddf1447da317763a2b07496d",
+            "run_21a68bc947b9448ab80667ba349f6b87",
+            "run_29129c4a764b41baa092761d97060b24",
+            "run_35c25e41b1e24b4fb2caf3e3f2cce75f",
+            "run_38e67042f2ce482b8e4219d157d875fb",
+            "run_3dfad760f5314a0f8fe033c81b69da99",
+            "run_4376ecdc49a94c549ec89985c8b303eb",
+            "run_4d3055da5aa64ee49516244c5d1a286e",
+            "run_5bb17aed08e94cb68dbc550b54eb1e74",
+            "run_61753c684cc34953b1041cce66b29e99",
+            "run_657f18e393724708abdc9578d5aa575f",
+            "run_6f0eedba4c754d859f2e258d703650d6",
+            "run_91709d74b226485fb62f917f0e8c4831",
+            "run_981d2b4a390f4e1ea8772d1197e2ca92",
+            "run_98b77e6dd19c4ae5a8751a8d5146ed53",
+            "run_b68d9d45749c46ffa0f75278afa5fb7a",
+            "run_bba0834ce96d4f628573b3caa1cc65cf",
+            "run_c41463c4c8cd49b981854d4fdaf30298",
+            "run_c456648ac30641768c9aa3ab936568c0",
+            "run_dc27b75be52c431a8b9c3ff9770cf10e",
+            "run_e0187f48e0984933b4bd2ccba880ac84",
+            "run_e9731fed85b84598883c202d05aece01",
+            "run_edabbbb4380847318c759640bd996fad",
+            "run_f739f0d88dbd4c958d7066a3b74e0e37"
+          ],
+          "statuses": {
+            "succeeded": 50
+          },
+          "errors_count": 0,
+          "construct_retries": 0,
+          "side_effects": 26
+        },
+        {
+          "process_index": 1,
+          "pid": 43356,
+          "submissions": 50,
+          "same_key_submissions": 25,
+          "unique_key_submissions": 25,
+          "returned_run_ids_count": 50,
+          "distinct_returned_run_ids": [
+            "run_020139a3de8b4a0ea924d04f3abeadb9",
+            "run_0c8f7c963a6a43ed8b9781885c25b6f0",
+            "run_248318d82b8d4c399aad989f1923bbe4",
+            "run_353cd7f0df014539b7ef9f16c49712c7",
+            "run_45b18323e49e4e23be5de2bd1e19512c",
+            "run_471d9f8d91c44308b8bd427ea1efd90e",
+            "run_4f192dd87fc042a28252cb644b913fd0",
+            "run_5207fd3786464d46b190a5407a982a5b",
+            "run_52d6a7395f214360a662ce88ee3925bf",
+            "run_5bc8e324afed445e99419285ed6ac63b",
+            "run_62f9c7b9c3364a3c91095f7c4b8bcb68",
+            "run_64d2a71cfbb849afb0788bb5a68fa67f",
+            "run_65849485d91144cda89a16a4fee14582",
+            "run_69fbf3c7c925442f9b6c6263211bcbba",
+            "run_84ef8ba2740641969f4f7eb57a3c086c",
+            "run_8596e1babb944794a36dce3af3550da0",
+            "run_85bbd511b2654066a347f82bff03dad4",
+            "run_9018d2a5de024cbf91eeba0df6cf32c3",
+            "run_9434254087a047bfb19726eb32f4fa80",
+            "run_ac2f392bc1b04a69bd23a4813436c733",
+            "run_bf319970fa2044718b55f247123687aa",
+            "run_c004e1f985cb4a7894f691c4b7b3e144",
+            "run_c8cb7350e0694660b64baaf277999096",
+            "run_c8ffefbe4ba046b3bb9884f5c2c92c3a",
+            "run_e1f69df3b9ba4aa091d554c5ed19a3f6",
+            "run_e476701d02584877a76ee98af0766a84"
+          ],
+          "statuses": {
+            "succeeded": 50
+          },
+          "errors_count": 0,
+          "construct_retries": 0,
+          "side_effects": 25
+        }
+      ]
+    },
+    "state_consistency": {
+      "source_scenario": "same_key",
+      "run_ids_checked": [
+        "run_37f9f66176104da39d2914b629e83e50"
+      ],
+      "fields_compared": [
+        "exists",
+        "id",
+        "status",
+        "content",
+        "result"
+      ],
+      "runs_compared": 1,
+      "reads_by_process": [
+        {
+          "process_index": 0,
+          "pid": 55988,
+          "runs": {
+            "run_37f9f66176104da39d2914b629e83e50": {
+              "exists": true,
+              "id": "run_37f9f66176104da39d2914b629e83e50",
+              "status": "succeeded",
+              "content": "exp73:7ac996c7b41660e2",
+              "result": {
+                "content": "exp73:7ac996c7b41660e2",
+                "payload_digest": "7ac996c7b41660e2efbea706af65316877aedc3463d6ed469187ac6b75303766",
+                "seed": 20261223
+              }
+            }
+          }
+        },
+        {
+          "process_index": 1,
+          "pid": 69332,
+          "runs": {
+            "run_37f9f66176104da39d2914b629e83e50": {
+              "exists": true,
+              "id": "run_37f9f66176104da39d2914b629e83e50",
+              "status": "succeeded",
+              "content": "exp73:7ac996c7b41660e2",
+              "result": {
+                "content": "exp73:7ac996c7b41660e2",
+                "payload_digest": "7ac996c7b41660e2efbea706af65316877aedc3463d6ed469187ac6b75303766",
+                "seed": 20261223
+              }
+            }
+          }
+        }
+      ],
+      "mismatches": [],
+      "mismatch_count": 0,
+      "consistent": true
+    },
+    "cold_start_race": {
+      "scenario": "cold_start_race",
+      "description": "Two processes race constructing their services against a brand-new SQLite database (no pre-initialisation, no construct retry), then each submits one submission with the same idempotency_key; repeated for the configured rounds.",
+      "rounds": 10,
+      "processes_per_round": 2,
+      "submissions_per_process_per_round": 1,
+      "db_preinitialized": false,
+      "construct_retry_enabled": false,
+      "success_rounds": 9,
+      "failure_rounds": 1,
+      "success_plus_failure_equals_rounds": true,
+      "database_locked_failure_rounds": 1,
+      "failure_stage_round_counts": {
+        "construct": 1,
+        "submit": 0
+      },
+      "failure_stage_process_counts": {
+        "construct": 1,
+        "submit": 0
+      },
+      "database_locked_failure_stage_process_counts": {
+        "construct": 1,
+        "submit": 0
+      },
+      "errors_count": 1,
+      "error_samples": [
+        {
+          "round": 6,
+          "process_index": 0,
+          "failure_stage": "construct",
+          "error": "OperationalError: database is locked"
+        }
+      ],
+      "elapsed_ms": 26880.619,
+      "rounds_detail": [
+        {
+          "round": 1,
+          "status": "success",
+          "failure_stages": [],
+          "database_locked": false,
+          "database_locked_stages": [],
+          "errors": [],
+          "processes": [
+            {
+              "process_index": 0,
+              "pid": 54808,
+              "construct_ok": true,
+              "construct_error": null,
+              "submit_ok": true,
+              "submit_error": null,
+              "failure_stage": null,
+              "run_id": "run_65f7255251fa493290ca963ddf6d474f",
+              "status": "succeeded",
+              "error": null
+            },
+            {
+              "process_index": 1,
+              "pid": 47408,
+              "construct_ok": true,
+              "construct_error": null,
+              "submit_ok": true,
+              "submit_error": null,
+              "failure_stage": null,
+              "run_id": "run_65f7255251fa493290ca963ddf6d474f",
+              "status": "succeeded",
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "status": "success",
+          "failure_stages": [],
+          "database_locked": false,
+          "database_locked_stages": [],
+          "errors": [],
+          "processes": [
+            {
+              "process_index": 0,
+              "pid": 61636,
+              "construct_ok": true,
+              "construct_error": null,
+              "submit_ok": true,
+              "submit_error": null,
+              "failure_stage": null,
+              "run_id": "run_435fea60314d402382f64ed87b42471f",
+              "status": "succeeded",
+              "error": null
+            },
+            {
+              "process_index": 1,
+              "pid": 59724,
+              "construct_ok": true,
+              "construct_error": null,
+              "submit_ok": true,
+              "submit_error": null,
+              "failure_stage": null,
+              "run_id": "run_435fea60314d402382f64ed87b42471f",
+              "status": "succeeded",
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "status": "success",
+          "failure_stages": [],
+          "database_locked": false,
+          "database_locked_stages": [],
+          "errors": [],
+          "processes": [
+            {
+              "process_index": 0,
+              "pid": 24492,
+              "construct_ok": true,
+              "construct_error": null,
+              "submit_ok": true,
+              "submit_error": null,
+              "failure_stage": null,
+              "run_id": "run_31af4a932bc44fdcbde5b264d5092a4e",
+              "status": "succeeded",
+              "error": null
+            },
+            {
+              "process_index": 1,
+              "pid": 69880,
+              "construct_ok": true,
+              "construct_error": null,
+              "submit_ok": true,
+              "submit_error": null,
+              "failure_stage": null,
+              "run_id": "run_31af4a932bc44fdcbde5b264d5092a4e",
+              "status": "succeeded",
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 4,
+          "status": "success",
+          "failure_stages": [],
+          "database_locked": false,
+          "database_locked_stages": [],
+          "errors": [],
+          "processes": [
+            {
+              "process_index": 0,
+              "pid": 63184,
+              "construct_ok": true,
+              "construct_error": null,
+              "submit_ok": true,
+              "submit_error": null,
+              "failure_stage": null,
+              "run_id": "run_f936f818735244248401394ed3435855",
+              "status": "succeeded",
+              "error": null
+            },
+            {
+              "process_index": 1,
+              "pid": 67276,
+              "construct_ok": true,
+              "construct_error": null,
+              "submit_ok": true,
+              "submit_error": null,
+              "failure_stage": null,
+              "run_id": "run_f936f818735244248401394ed3435855",
+              "status": "succeeded",
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 5,
+          "status": "success",
+          "failure_stages": [],
+          "database_locked": false,
+          "database_locked_stages": [],
+          "errors": [],
+          "processes": [
+            {
+              "process_index": 0,
+              "pid": 62076,
+              "construct_ok": true,
+              "construct_error": null,
+              "submit_ok": true,
+              "submit_error": null,
+              "failure_stage": null,
+              "run_id": "run_2a134d0475a1434c93579ba1fbc64ae1",
+              "status": "succeeded",
+              "error": null
+            },
+            {
+              "process_index": 1,
+              "pid": 69888,
+              "construct_ok": true,
+              "construct_error": null,
+              "submit_ok": true,
+              "submit_error": null,
+              "failure_stage": null,
+              "run_id": "run_2a134d0475a1434c93579ba1fbc64ae1",
+              "status": "succeeded",
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 6,
+          "status": "failure",
+          "failure_stages": [
+            "construct"
+          ],
+          "database_locked": true,
+          "database_locked_stages": [
+            "construct"
+          ],
+          "errors": [
+            "OperationalError: database is locked"
+          ],
+          "processes": [
+            {
+              "process_index": 0,
+              "pid": 37508,
+              "construct_ok": false,
+              "construct_error": "OperationalError: database is locked",
+              "submit_ok": false,
+              "submit_error": null,
+              "failure_stage": "construct",
+              "run_id": null,
+              "status": null,
+              "error": "OperationalError: database is locked"
+            },
+            {
+              "process_index": 1,
+              "pid": 48688,
+              "construct_ok": true,
+              "construct_error": null,
+              "submit_ok": true,
+              "submit_error": null,
+              "failure_stage": null,
+              "run_id": "run_fc07b5292f4d42f1961d5b53b8b8f59b",
+              "status": "succeeded",
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 7,
+          "status": "success",
+          "failure_stages": [],
+          "database_locked": false,
+          "database_locked_stages": [],
+          "errors": [],
+          "processes": [
+            {
+              "process_index": 0,
+              "pid": 59884,
+              "construct_ok": true,
+              "construct_error": null,
+              "submit_ok": true,
+              "submit_error": null,
+              "failure_stage": null,
+              "run_id": "run_b602bc2aaccd474e9aaec68446e47688",
+              "status": "succeeded",
+              "error": null
+            },
+            {
+              "process_index": 1,
+              "pid": 70428,
+              "construct_ok": true,
+              "construct_error": null,
+              "submit_ok": true,
+              "submit_error": null,
+              "failure_stage": null,
+              "run_id": "run_b602bc2aaccd474e9aaec68446e47688",
+              "status": "succeeded",
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 8,
+          "status": "success",
+          "failure_stages": [],
+          "database_locked": false,
+          "database_locked_stages": [],
+          "errors": [],
+          "processes": [
+            {
+              "process_index": 0,
+              "pid": 70128,
+              "construct_ok": true,
+              "construct_error": null,
+              "submit_ok": true,
+              "submit_error": null,
+              "failure_stage": null,
+              "run_id": "run_afd5e131e4554f1098e7aafaa3d1db86",
+              "status": "succeeded",
+              "error": null
+            },
+            {
+              "process_index": 1,
+              "pid": 53220,
+              "construct_ok": true,
+              "construct_error": null,
+              "submit_ok": true,
+              "submit_error": null,
+              "failure_stage": null,
+              "run_id": "run_afd5e131e4554f1098e7aafaa3d1db86",
+              "status": "succeeded",
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 9,
+          "status": "success",
+          "failure_stages": [],
+          "database_locked": false,
+          "database_locked_stages": [],
+          "errors": [],
+          "processes": [
+            {
+              "process_index": 0,
+              "pid": 63972,
+              "construct_ok": true,
+              "construct_error": null,
+              "submit_ok": true,
+              "submit_error": null,
+              "failure_stage": null,
+              "run_id": "run_85a012dbe99d45e2926e83c3c992356f",
+              "status": "succeeded",
+              "error": null
+            },
+            {
+              "process_index": 1,
+              "pid": 69352,
+              "construct_ok": true,
+              "construct_error": null,
+              "submit_ok": true,
+              "submit_error": null,
+              "failure_stage": null,
+              "run_id": "run_85a012dbe99d45e2926e83c3c992356f",
+              "status": "succeeded",
+              "error": null
+            }
+          ]
+        },
+        {
+          "round": 10,
+          "status": "success",
+          "failure_stages": [],
+          "database_locked": false,
+          "database_locked_stages": [],
+          "errors": [],
+          "processes": [
+            {
+              "process_index": 0,
+              "pid": 42036,
+              "construct_ok": true,
+              "construct_error": null,
+              "submit_ok": true,
+              "submit_error": null,
+              "failure_stage": null,
+              "run_id": "run_1bba764e721141f1800f6ec6e39e1d6a",
+              "status": "succeeded",
+              "error": null
+            },
+            {
+              "process_index": 1,
+              "pid": 28696,
+              "construct_ok": true,
+              "construct_error": null,
+              "submit_ok": true,
+              "submit_error": null,
+              "failure_stage": null,
+              "run_id": "run_1bba764e721141f1800f6ec6e39e1d6a",
+              "status": "succeeded",
+              "error": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

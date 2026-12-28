@@ -1,0 +1,10 @@
+ARG BASE_IMAGE=aegis-agent:latest
+FROM ${BASE_IMAGE}
+USER 0
+RUN apt-get update && apt-get install -y --no-install-recommends git && rm -rf /var/lib/apt/lists/*
+ARG MCP_SPEC=mcp==2.4.0
+ARG PYDANTIC_SPEC=pydantic
+RUN python -m pip install --no-cache-dir pytest==8.4.2 pytest-asyncio==0.26.0 'cryptography>=41,<52' fastapi uvicorn "$MCP_SPEC" "$PYDANTIC_SPEC"
+ENV PYTHONNOUSERSITE=1 LANGFUSE_TRACING_ENABLED=false
+WORKDIR /tmp/harness
+ENTRYPOINT ["python"]
