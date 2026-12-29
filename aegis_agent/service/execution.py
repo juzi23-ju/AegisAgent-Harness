@@ -899,12 +899,21 @@ class ExecutionService:
                 poll_interval=self.approval_poll_interval,
             )
             try:
-                if accepts_keyword(self.runner, "approval_hook"):
-                    result = self.runner(
-                        record.input, token, approval_hook=gate
-                    )
-                else:
-                    result = self.runner(record.input, token)
+                try:
+                    if accepts_keyword(self.runner, "approval_hook"):
+                        result = self.runner(
+                            record.input, token, approval_hook=gate
+                        )
+                    else:
+                        result = self.runner(record.input, token)
+                finally:
+                    # The runner is done before its terminal state is published.
+                    # Retire the active token now so close() cannot cancel a
+                    # completed run during the worker's subsequent cleanup.
+                    # Persisted cancel requests still win in the store transaction.
+                    with self._tokens_lock:
+                        if self._tokens.get(run_id) is token:
+                            del self._tokens[run_id]
             except Exception as exc:
                 if token.cancelled or isinstance(exc, RunCancelled):
                     self.store.mark_cancelled(

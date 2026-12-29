@@ -160,6 +160,44 @@ def test_cancelling_one_run_does_not_affect_concurrent_run(run_dir):
     assert len(agents) == 2
 
 
+
+def test_shutdown_does_not_cancel_persisted_success_during_worker_cleanup(run_dir, monkeypatch):
+    committed = threading.Event()
+    release = threading.Event()
+    tokens = []
+
+    class FakeAgent:
+        def run(self, query, cancellation_token=None):
+            tokens.append(cancellation_token)
+            return {"query": query}
+
+    service = ExecutionService(run_dir / "runs.db", agent_factory=FakeAgent)
+    mark_succeeded = service.store.mark_succeeded
+
+    def pause_after_commit(run_id, result):
+        record = mark_succeeded(run_id, result)
+        committed.set()
+        assert release.wait(5.0)
+        return record
+
+    monkeypatch.setattr(service.store, "mark_succeeded", pause_after_commit)
+    closer = threading.Thread(target=service.close)
+    try:
+        run_id = service.submit("finished").id
+        assert committed.wait(5.0)
+        assert service.get(run_id).status is RunStatus.succeeded
+        closer.start()
+        assert service._stop.wait(2.0)
+        assert not tokens[0].wait(0.5), "shutdown cancelled an already successful run"
+    finally:
+        release.set()
+        if closer.ident is not None:
+            closer.join(5.0)
+        service.close()
+    assert not closer.is_alive()
+    assert not tokens[0].cancelled
+
+
 def test_runner_calls_factory_per_invocation_and_preserves_result_handling():
     created: list[object] = []
 
