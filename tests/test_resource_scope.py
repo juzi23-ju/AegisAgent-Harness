@@ -3,6 +3,7 @@ from types import SimpleNamespace
 import pytest
 from tests.test_ledger_minimal import new_control_store
 from aegis_agent.persistent.ledger import BudgetLedger, LedgerLimitExceeded
+from aegis_agent import resources
 from aegis_agent.resources import ResourceScope, resource_scope, run_async_resource, model_call
 
 
@@ -28,7 +29,11 @@ def test_model_tool_and_mcp_share_atomic_account(new_control_store):
     assert snapshot['used']['tokens'] == 5
 
 
-def test_resource_deadline_and_missing_usage_fail_closed(new_control_store):
+def test_resource_deadline_and_missing_usage_fail_closed(new_control_store, monkeypatch):
+    # The two guards are independent: runner load/SQLite I/O must not make
+    # the deadline expire before the missing-usage budget assertion.
+    now = [100.0]
+    monkeypatch.setattr(resources, 'time', SimpleNamespace(monotonic=lambda: now[0]))
     ledger = BudgetLedger(new_control_store())
     ledger.open('run', limits={'tokens': 100})
     scope = ResourceScope(ledger, 'run', timeout=.02, token_reservation=100)
@@ -36,13 +41,15 @@ def test_resource_deadline_and_missing_usage_fail_closed(new_control_store):
         model_call(lambda **kwargs: SimpleNamespace(usage=None))
         with pytest.raises(LedgerLimitExceeded):
             model_call(lambda **kwargs: None)
+    called = []
     async def slow():
+        called.append(True)
         await asyncio.sleep(1)
-    import time
-    time.sleep(.03)
+    now[0] += .03
     with resource_scope(scope):
         with pytest.raises(TimeoutError):
             asyncio.run(run_async_resource('tool', slow))
+    assert called == []
 
 
 def test_model_stream_settles_only_after_consumption(new_control_store):
@@ -69,8 +76,9 @@ def test_shared_seconds_budget_is_reserved_before_dispatch(new_control_store):
     assert called == []
 
 
-def test_model_returning_stream_after_deadline_closes_it(new_control_store):
-    import time
+def test_model_returning_stream_after_deadline_closes_it(new_control_store, monkeypatch):
+    now = [100.0]
+    monkeypatch.setattr(resources, 'time', SimpleNamespace(monotonic=lambda: now[0]))
     ledger = BudgetLedger(new_control_store())
     ledger.open('run')
     scope = ResourceScope(ledger, 'run', timeout=.02)
@@ -79,7 +87,7 @@ def test_model_returning_stream_after_deadline_closes_it(new_control_store):
         def close(self):
             closed.append(True)
     def create(**kwargs):
-        time.sleep(.04)
+        now[0] += .04
         return Stream()
     with resource_scope(scope):
         with pytest.raises(TimeoutError):
